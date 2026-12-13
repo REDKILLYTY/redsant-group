@@ -31,6 +31,12 @@
       a { color: inherit; text-decoration: none; }
       button { color: inherit; font: inherit; }
       :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+      .pointer-light, .pointer-dot { position: fixed; top: 0; left: 0; z-index: 6; visibility: hidden; opacity: 0; pointer-events: none; }
+      .pointer-light { width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, #40c4e82e 0, #2997bb20 30%, #24749a10 51%, transparent 72%); filter: blur(7px); mix-blend-mode: screen; transform: translate3d(-50%, -50%, 0); }
+      .pointer-dot { z-index: 8; width: 7px; height: 7px; border: 1px solid #ffd4d9; border-radius: 50%; background: #ff334f; box-shadow: 0 0 8px #ff334f, 0 0 19px #ff334f9c; transform: translate3d(-50%, -50%, 0); transition: width .14s ease, height .14s ease, opacity .18s ease, visibility .18s ease; }
+      .pointer-dot.is-interactive { width: 10px; height: 10px; }
+      body.pointer-effects-active, body.pointer-effects-active * { cursor: none !important; }
+      body.pointer-effects-active .pointer-light, body.pointer-effects-active .pointer-dot { visibility: visible; opacity: 1; }
 
       .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 4; display: flex; width: var(--sidebar); flex-direction: column; padding: 26px 20px 20px; border-right: 1px solid #25343b; background: #070d11eb; box-shadow: 18px 0 55px #0002; backdrop-filter: blur(18px); }
       .brand { display: flex; min-height: 100px; align-items: center; padding: 0 10px 20px; border-bottom: 1px solid #24333a; }
@@ -223,6 +229,8 @@
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+        .pointer-light, .pointer-dot { display: none !important; }
+        body.pointer-effects-active, body.pointer-effects-active * { cursor: auto !important; }
         [data-reveal] { opacity: 1; transform: none; }
       }
     </style>
@@ -392,6 +400,9 @@
       </footer>
     </main>
 
+    <div class="pointer-light" id="pointer-light" aria-hidden="true"></div>
+    <div class="pointer-dot" id="pointer-dot" aria-hidden="true"></div>
+
     <script>
       if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
@@ -403,6 +414,45 @@
         document.querySelectorAll('[data-reveal]').forEach((item) => observer.observe(item));
       } else {
         document.querySelectorAll('[data-reveal]').forEach((item) => item.classList.add('is-visible'));
+      }
+
+      const pointerLight = document.querySelector('#pointer-light');
+      const pointerDot = document.querySelector('#pointer-dot');
+      const pointerMedia = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (pointerMedia.matches && !reducedMotion && pointerLight && pointerDot) {
+        let targetX = window.innerWidth / 2;
+        let targetY = window.innerHeight / 2;
+        let lightX = targetX;
+        let lightY = targetY;
+        let lightFrame = 0;
+        const animatePointerLight = () => {
+          lightFrame = 0;
+          const dx = targetX - lightX;
+          const dy = targetY - lightY;
+          lightX += dx * .2;
+          lightY += dy * .2;
+          pointerLight.style.left = `${lightX}px`;
+          pointerLight.style.top = `${lightY}px`;
+          if (Math.abs(dx) + Math.abs(dy) > .5) lightFrame = window.requestAnimationFrame(animatePointerLight);
+        };
+        window.addEventListener('pointermove', (event) => {
+          if (event.pointerType === 'touch') return;
+          targetX = event.clientX;
+          targetY = event.clientY;
+          pointerDot.style.left = `${targetX}px`;
+          pointerDot.style.top = `${targetY}px`;
+          const target = event.target;
+          pointerDot.classList.toggle('is-interactive', target instanceof Element && Boolean(target.closest('a, button, [role="button"], input, select, textarea')));
+          document.body.classList.add('pointer-effects-active');
+          if (!lightFrame) lightFrame = window.requestAnimationFrame(animatePointerLight);
+        }, { passive: true });
+        const hidePointerEffects = () => {
+          document.body.classList.remove('pointer-effects-active');
+          pointerDot.classList.remove('is-interactive');
+        };
+        window.addEventListener('pointerleave', hidePointerEffects);
+        window.addEventListener('blur', hidePointerEffects);
       }
 
       const nav = document.querySelector('.nav-scroll');
