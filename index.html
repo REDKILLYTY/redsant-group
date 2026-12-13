@@ -122,8 +122,10 @@
       .studio-card.shark-studio-card { background: radial-gradient(ellipse at 90% 0, #36548b30 0, transparent 44%), #0c1418; }
       .completed-games .studio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .studio-card.shark-studio-card.has-games { grid-column: 1 / -1; display: block; min-height: 0; padding: 23px; }
+      .studio-card.games-studio-card.has-games { grid-column: 1 / -1; display: block; min-height: 0; padding: 23px; }
       .studio-card.production-studio-card.has-games { grid-column: 1 / -1; display: block; min-height: 0; padding: 23px; }
       .shark-studio-card.has-games .studio-card-brand { margin-bottom: 20px; }
+      .games-studio-card.has-games .studio-card-brand { margin-bottom: 20px; }
       .production-studio-card.has-games .studio-card-brand { margin-bottom: 20px; }
       .studio-card-brand { display: flex; min-height: 88px; align-items: center; gap: 15px; }
       .studio-logo-frame { display: grid; width: 108px; height: 82px; flex: 0 0 auto; place-items: center; overflow: hidden; border: 1px solid #283c43; border-radius: 13px; background: #080e11; }
@@ -1031,7 +1033,7 @@
           <button class="page-tab" type="button" data-main-page="games" aria-pressed="false">Jeux</button>
         </div>
         <div class="desktop-client" id="desktop-client" hidden>
-          <span class="desktop-version" id="desktop-version">Application REDSANT GROUP · V1.3.9</span>
+          <span class="desktop-version" id="desktop-version">Application REDSANT GROUP · V1.3.10</span>
           <span class="desktop-update-status" id="desktop-update-status" role="status" aria-live="polite"></span>
           <button class="desktop-update-button" id="desktop-update-button" type="button">Vérifier les mises à jour</button>
           <button class="desktop-update-button" id="desktop-install-update" type="button" hidden>Redémarrer pour installer</button>
@@ -1091,7 +1093,7 @@
         <section class="games-status-section completed-games" id="games-completed" aria-labelledby="games-completed-title">
           <div class="games-status-head">
             <div><p class="eyebrow">Catalogue · 02</p><h2 id="games-completed-title">Terminés</h2><p>Les jeux déjà sortis, regroupés par studio.</p></div>
-            <span class="games-status-count">18 jeux · 2 studios</span>
+            <span class="games-status-count">19 jeux · 3 studios</span>
           </div>
           <div class="studio-grid">
             <article class="studio-card production-studio-card has-games">
@@ -1204,9 +1206,22 @@
               </div>
             </article>
 
-            <article class="studio-card games-studio-card">
-              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/redsant-games-logo.webp" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio</p><h3>RedSant Games</h3></div></div>
-              <div class="studio-empty"><span>Aucun jeu ajouté</span><p>Les jeux terminés et leurs images apparaîtront ici.</p></div>
+            <article class="studio-card games-studio-card has-games">
+              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/redsant-games-logo.webp" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio · 1 jeu sorti</p><h3>RedSant Games</h3><span class="studio-game-count">Gestion · Simulation aérienne</span></div></div>
+              <div class="game-grid" aria-label="Jeux terminés de RedSant Games">
+                <details class="game-card">
+                  <summary class="game-card-summary">
+                    <span class="game-cover-wrap"><img class="game-cover" src="assets/aerocap-cover.png" alt="Couverture d’AEROCAP, simulateur de compagnie aérienne" loading="lazy" decoding="async"><span class="game-status">Sorti</span></span>
+                    <span class="game-card-copy"><span class="game-card-kicker">Gestion · Aviation</span><span class="game-card-title">AEROCAP</span><span class="game-card-teaser">Fonde ta compagnie, trace tes lignes et fais grandir ta flotte à travers le monde.</span><span class="game-card-cta"><span>Voir la fiche du jeu</span><span class="game-card-icon" aria-hidden="true">+</span></span></span>
+                  </summary>
+                  <div class="game-detail">
+                    <p>AEROCAP est un jeu de gestion et de stratégie où tu crées ta compagnie aérienne, choisis ton siège, achètes ou loues des appareils et construis un réseau de lignes à travers le monde.</p>
+                    <p style="margin-top:10px">Fixe les tarifs, aménage les cabines, affecte tes avions et surveille les passagers, le fret, la maintenance et la trésorerie. Les décisions ont des conséquences : incidents, réparations, enquêtes, assurance et avions de remplacement peuvent bouleverser tes plans.</p>
+                    <p style="margin-top:10px">Fais grandir ta flotte, développe ta réputation et vois ton entreprise évoluer jour après jour. Tu peux aussi rejoindre un monde partagé si un serveur multijoueur public est configuré. Crée plusieurs compagnies, choisis ton rythme et trouve ta propre stratégie pour faire d’AEROCAP un acteur majeur du transport aérien.</p>
+                    <ul class="game-feature-list"><li>Crée plusieurs compagnies et choisis ton siège</li><li>Achète ou loue des appareils et développe un réseau de lignes</li><li>Fixe les tarifs, aménage les cabines et affecte les avions</li><li>Gère passagers, fret, maintenance et trésorerie</li><li>Réagis aux incidents, enquêtes et réparations</li><li>Monde partagé si un serveur public est configuré</li></ul>
+                  </div>
+                </details>
+              </div>
             </article>
             <article class="studio-card shark-studio-card has-games">
               <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/shark-studio-logo.svg" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio · 10 jeux sortis</p><h3>Shark Studios</h3><span class="studio-game-count">Catalogue disponible sur Sheam</span></div></div>
@@ -1359,7 +1374,7 @@
         </section>
       </section>
 
-      <div class="topline"><span>REDSANT GROUP · STUDIO</span><span class="topline-right"><i class="topline-mark"></i>DES UNIVERS EN MOUVEMENT <span class="version-label">V1.3.9</span></span></div>
+      <div class="topline"><span>REDSANT GROUP · STUDIO</span><span class="topline-right"><i class="topline-mark"></i>DES UNIVERS EN MOUVEMENT <span class="version-label">V1.3.10</span></span></div>
 
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy" data-reveal>
@@ -1497,7 +1512,7 @@
       </section>
 
       <footer>
-        <span>© 2026 REDSANT GROUP · V1.3.9 · Tous droits réservés</span>
+        <span>© 2026 REDSANT GROUP · V1.3.10 · Tous droits réservés</span>
         <a href="#accueil">Retour en haut</a>
       </footer>
     </main>
