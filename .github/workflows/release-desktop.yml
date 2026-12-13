@@ -55,9 +55,30 @@ jobs:
         working-directory: desktop
         run: pnpm install --frozen-lockfile
 
-      - name: Construire l’installateur et publier la mise à jour
+      - name: Construire l’installateur Windows
         working-directory: desktop
-        run: pnpm run build:publish
+        run: pnpm run build
+
+      - name: Créer la Release GitHub si nécessaire
+        shell: pwsh
+        run: |
+          $version = (Get-Content 'desktop\package.json' -Raw | ConvertFrom-Json).version
+          $tag = "app-v$version"
+          gh release view $tag --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --repo $env:GITHUB_REPOSITORY --title "REDSANT GROUP V$version" --notes "Installateur Windows x64 REDSANT GROUP V$version."
+            if ($LASTEXITCODE -ne 0) { throw 'Impossible de créer la Release GitHub.' }
+          }
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publier l’installateur et le manifeste de mise à jour
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          $version = (Get-Content 'package.json' -Raw | ConvertFrom-Json).version
+          $tag = "app-v$version"
+          gh release upload $tag "release/REDSANT-GROUP-Setup-$version-x64.exe" "release/REDSANT-GROUP-Setup-$version-x64.exe.blockmap" 'release/latest.yml' --repo $env:GITHUB_REPOSITORY --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Impossible d’envoyer les fichiers de mise à jour.' }
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
