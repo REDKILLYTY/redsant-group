@@ -1,0 +1,67 @@
+{
+  "name": "redsant-group-desktop",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Application de bureau Windows REDSANT GROUP",
+  "author": "REDSANT GROUP",
+  "packageManager": "pnpm@11.25.0",
+  "license": "UNLICENSED",
+  "main": "main.cjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/REDKILLYTY/redsant-group.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build": "node build/decode-icon.cjs && electron-builder --win nsis --x64 --publish never",
+    "build:publish": "node build/decode-icon.cjs && electron-builder --win nsis --x64 --publish always",
+    "prepare:icon": "node build/decode-icon.cjs"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "fr.redsant.group",
+    "productName": "REDSANT GROUP",
+    "asar": true,
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/redsant-group.ico",
+      "artifactName": "REDSANT-GROUP-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "REDSANT GROUP"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "REDKILLYTY",
+      "repo": "redsant-group",
+      "releaseType": "release",
+      "tagNamePrefix": "app-v"
+    }
+  }
+}
