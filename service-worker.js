@@ -1,4 +1,4 @@
-const CACHE_NAME = 'redsant-group-app-v1.2-rev14';
+const CACHE_NAME = 'redsant-group-app-v1.2.1-rev1';
 const APP_FILES = [
   './',
   './index.html',
@@ -11,6 +11,12 @@ const APP_FILES = [
   './assets/redsant-productions-mark.webp',
   './assets/redsant-games-logo.webp',
   './assets/shark-studio-logo.svg',
+  './assets/asphalt-fury-cover.svg',
+  './assets/asphalt-fury-gameplay.svg',
+  './assets/asphalt-fury-3d-cover.svg',
+  './assets/asphalt-fury-3d-gameplay.svg',
+  './assets/asphalt-fury-iii-cover.svg',
+  './assets/asphalt-fury-iii-gameplay.svg',
   './assets/sheam-logo.png',
   './assets/sharkgpt-logo.png'
 ];
