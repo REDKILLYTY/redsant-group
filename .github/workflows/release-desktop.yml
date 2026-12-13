@@ -28,6 +28,21 @@ jobs:
         with:
           version: 11.25.0
 
+      - name: Préparer le tag de version
+        shell: pwsh
+        run: |
+          $version = (Get-Content 'desktop\package.json' -Raw | ConvertFrom-Json).version
+          $tag = "app-v$version"
+          $existingTag = git ls-remote --tags origin "refs/tags/$tag"
+          if ($LASTEXITCODE -ne 0) { throw 'Impossible de vérifier le tag GitHub.' }
+          if (-not $existingTag) {
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git tag $tag
+            git push origin $tag
+            if ($LASTEXITCODE -ne 0) { throw 'Impossible de publier le tag de version.' }
+          }
+
       - name: Préparer les pages incluses dans l’application
         shell: pwsh
         run: |
