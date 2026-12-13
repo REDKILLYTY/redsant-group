@@ -39,7 +39,7 @@ jobs:
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git tag $tag
-            git push origin "refs/tags/$tag:refs/tags/$tag"
+            git push origin "refs/tags/${tag}:refs/tags/${tag}"
             if ($LASTEXITCODE -ne 0) { throw 'Impossible de publier le tag de version.' }
           }
 
