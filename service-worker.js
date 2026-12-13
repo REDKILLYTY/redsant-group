@@ -1,4 +1,4 @@
-const CACHE_NAME = 'redsant-group-app-v1.1-rev10';
+const CACHE_NAME = 'redsant-group-app-v1.1-rev11';
 const APP_FILES = [
   './',
   './index.html',
