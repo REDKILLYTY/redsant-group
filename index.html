@@ -131,8 +131,6 @@
       .universe-card:hover { transform: translateY(-4px); border-color: #69b4c4; box-shadow: inset 0 1px 0 #ffffff12, 0 22px 52px #0005; }
       .universe-card-toggle { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; text-align: left; }
       .universe-card-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: -6px; }
-      .universe-card::before { position: absolute; top: 0; left: 30px; width: 58px; height: 2px; border-radius: 99px; background: linear-gradient(90deg, var(--blue), transparent); content: ""; }
-      .universe-card.games::before { background: linear-gradient(90deg, var(--mint), transparent); }
       .universe-card::after { position: absolute; right: -68px; bottom: -116px; width: 275px; height: 275px; border: 1px solid #ffffff12; border-radius: 50%; box-shadow: 0 0 0 34px #ffffff04, 0 0 0 68px #ffffff03; content: ""; pointer-events: none; }
       .card-top { position: relative; z-index: 1; display: flex; min-height: 80px; align-items: center; justify-content: space-between; gap: 20px; color: #a4b6bb; font: 11px/1.5 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
       .universe-logo { display: block; width: 78px; height: 78px; flex: 0 0 auto; padding: 8px; border: 1px solid #dfe9eb; border-radius: 17px; background: #f2f4f2; object-fit: contain; box-shadow: 0 8px 22px #0004; }
@@ -265,7 +263,6 @@
         .universe-grid, .sites-grid, .vision-grid { gap: 15px; }
         .universe-card { min-height: 250px; padding: 23px; }
         .universe-card.is-expanded { min-height: 0; }
-        .universe-card::before { left: 23px; }
         .card-top { min-height: 70px; }
         .universe-logo { width: 68px; height: 68px; border-radius: 15px; }
         .universe-card h3 { margin-top: 19px; }
