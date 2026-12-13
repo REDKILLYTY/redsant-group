@@ -84,6 +84,49 @@
       .side-note { margin: 11px 0 0; color: #839096; font-size: 13px; line-height: 1.65; }
 
       .main { min-height: 100vh; max-width: 1840px; margin: 0 auto 0 var(--sidebar); padding: 35px clamp(30px, 5vw, 78px) 76px; }
+      .page-switcher { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: -35px calc(-1 * clamp(30px, 5vw, 78px)) 26px; padding: 14px clamp(30px, 5vw, 78px); border-bottom: 1px solid #25343b; background: #070b0eef; backdrop-filter: blur(18px); }
+      .page-switcher-tabs { display: flex; gap: 7px; padding: 4px; border: 1px solid #263941; border-radius: 15px; background: #0c1418; }
+      .page-tab { min-width: 105px; min-height: 42px; padding: 0 17px; border: 1px solid transparent; border-radius: 11px; background: transparent; color: #aab8bd; font-size: 14px; font-weight: 650; cursor: pointer; transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
+      .page-tab:hover { transform: translateY(-1px); color: #f3f7f8; }
+      .page-tab[aria-pressed="true"] { background: linear-gradient(135deg, #d9f3f5, #8cc2d0); color: #071317; box-shadow: 0 8px 20px #2ca6c326; }
+      .desktop-client { display: flex; align-items: center; justify-content: flex-end; gap: 11px; color: #8fa4ab; font-size: 12px; }
+      .desktop-client[hidden], #desktop-install-update[hidden] { display: none !important; }
+      .desktop-version { white-space: nowrap; }
+      .desktop-update-status { color: #90b8c2; font-size: 11px; }
+      .desktop-update-button { min-height: 36px; padding: 0 12px; border: 1px solid #344951; border-radius: 10px; background: #111b20; color: #c9dade; font-size: 12px; cursor: pointer; transition: background .2s, border-color .2s; }
+      .desktop-update-button:hover { border-color: #9cdbeb; background: #17272e; }
+      .main.games-view-active > :not(.page-switcher):not(.games-view) { display: none !important; }
+      .games-view { display: none; }
+      .main.games-view-active > .games-view:not([hidden]) { display: block; }
+      body.games-page-active .sidebar { display: none; }
+      body.games-page-active .main { margin-left: 0; }
+      .games-hero { display: flex; min-height: 270px; align-items: flex-end; justify-content: space-between; gap: 36px; padding: clamp(30px, 5vw, 58px); border: 1px solid #29404a; border-radius: 28px; background: radial-gradient(ellipse at 86% 16%, #1a708542 0, transparent 40%), linear-gradient(145deg, #101b20, #0a1115 72%); box-shadow: inset 0 1px 0 #ffffff08, 0 26px 74px #0004; }
+      .games-hero h1 { margin: 0; font-size: clamp(2.6rem, 5vw, 4.8rem); font-weight: 650; letter-spacing: -.07em; line-height: 1; }
+      .games-hero-copy { max-width: 610px; margin: 18px 0 0; color: #a9b7bc; font-size: 16px; }
+      .games-status-nav { display: flex; flex: 0 0 auto; gap: 9px; }
+      .games-status-nav a { display: grid; gap: 4px; min-width: 128px; padding: 13px 15px; border: 1px solid #34464e; border-radius: 13px; background: #0b1216b8; color: #edf5f6; font-size: 14px; font-weight: 650; transition: border-color .2s, transform .2s, background .2s; }
+      .games-status-nav a:hover { transform: translateY(-2px); border-color: #8fd7e6; background: #132229; }
+      .games-status-nav span { color: #84979d; font-size: 10px; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; }
+      .games-status-section { margin-top: 30px; padding: clamp(24px, 3.4vw, 42px); border: 1px solid #263941; border-radius: 24px; background: linear-gradient(145deg, #0d171b, #090f12 78%); }
+      .games-status-section.completed-games { background: linear-gradient(145deg, #101719, #0a1012 78%); }
+      .games-status-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+      .games-status-head .eyebrow { margin-bottom: 5px; }
+      .games-status-head h2 { margin: 0; font-size: clamp(1.9rem, 3vw, 2.8rem); letter-spacing: -.06em; line-height: 1.15; }
+      .games-status-head p:not(.eyebrow) { margin: 7px 0 0; color: #91a0a5; font-size: 14px; }
+      .games-status-count { flex: 0 0 auto; padding: 7px 11px; border: 1px solid #354950; border-radius: 999px; color: #9caeb3; font: 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+      .studio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .studio-card { display: flex; min-height: 220px; flex-direction: column; padding: 19px; border: 1px solid #263940; border-radius: 18px; background: radial-gradient(ellipse at 90% 0, #1a718020 0, transparent 44%), #0c1418; transition: transform .2s, border-color .2s, box-shadow .2s; }
+      .studio-card:hover { transform: translateY(-3px); border-color: #4a7581; box-shadow: 0 14px 34px #0004; }
+      .studio-card.games-studio-card { background: radial-gradient(ellipse at 90% 0, #18a4861a 0, transparent 44%), #0c1418; }
+      .studio-card.shark-studio-card { background: radial-gradient(ellipse at 90% 0, #36548b30 0, transparent 44%), #0c1418; }
+      .studio-card-brand { display: flex; min-height: 88px; align-items: center; gap: 15px; }
+      .studio-logo-frame { display: grid; width: 108px; height: 82px; flex: 0 0 auto; place-items: center; overflow: hidden; border: 1px solid #283c43; border-radius: 13px; background: #080e11; }
+      .studio-logo-frame img { display: block; max-width: 90%; max-height: 72px; object-fit: contain; filter: invert(1); mix-blend-mode: screen; }
+      .studio-kicker { margin: 0 0 4px; color: #8da7ae; font: 10px/1.3 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+      .studio-card h3 { margin: 0; font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 650; letter-spacing: -.035em; }
+      .studio-empty { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; margin-top: 15px; padding-top: 13px; border-top: 1px solid #ffffff12; }
+      .studio-empty span { color: #d3e2e5; font-size: 13px; font-weight: 650; }
+      .studio-empty p { margin: 3px 0 0; color: #849399; font-size: 12px; line-height: 1.55; }
       .topline { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #829197; font: 11px/1.5 var(--mono); letter-spacing: .17em; }
       .topline-right { display: flex; align-items: center; gap: 10px; color: #b1c1c6; letter-spacing: .08em; }
       .topline-mark { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
@@ -202,6 +245,8 @@
       [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
       [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
       @media (max-width: 1280px) {
+        .studio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .games-hero { align-items: flex-start; flex-direction: column; gap: 22px; }
         .group-univers-section > .section-top { display: block; }
         .group-univers-section > .section-top .section-lead { max-width: 620px; margin-top: 14px; }
         .group-values { grid-template-columns: 1fr; gap: 9px; }
@@ -229,6 +274,13 @@
         .nav-link { min-height: 37px; flex: 0 0 auto; padding: 0 11px; font-size: 13px; }
         .nav-mark { display: none; }
         .main { margin-left: 0; padding: 20px clamp(16px, 4vw, 36px) 34px; }
+        .page-switcher { top: 0; flex-wrap: wrap; margin: -20px calc(-1 * clamp(16px, 4vw, 36px)) 22px; padding: 10px clamp(16px, 4vw, 36px); }
+        .desktop-client { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+        .games-hero { min-height: 0; padding: 29px 23px; }
+        .games-status-nav { width: 100%; }
+        .games-status-nav a { flex: 1; min-width: 0; }
+        .games-status-section { margin-top: 20px; padding: 22px 18px; }
+        .studio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
       @media (max-width: 560px) {
         .intro-screen { padding: 22px 18px 98px; }
@@ -243,6 +295,11 @@
         .nav-scroll { gap: 0; }
         .nav-link { min-height: 34px; padding: 0 9px; font-size: 12px; }
         .main { padding-top: 15px; }
+        .page-switcher { margin-top: -15px; }
+        .page-switcher-tabs { width: 100%; }
+        .page-tab { flex: 1; min-width: 0; }
+        .games-status-head { align-items: flex-start; }
+        .studio-grid { grid-template-columns: 1fr; }
         .topline { align-items: flex-start; flex-wrap: wrap; gap: 6px; font-size: 11px; letter-spacing: .08em; }
         .topline-right { font-size: 11px; }
         .hero { min-height: 0; margin-top: 17px; padding: 27px 22px 30px; }
@@ -342,7 +399,76 @@
     </aside>
 
     <main class="main" id="accueil">
-      <div class="topline"><span>REDSANT GROUP · STUDIO</span><span class="topline-right"><i class="topline-mark"></i>DES UNIVERS EN MOUVEMENT <span class="version-label">V1.1</span></span></div>
+      <nav class="page-switcher" aria-label="Catégories principales">
+        <div class="page-switcher-tabs">
+          <button class="page-tab" type="button" data-main-page="home" aria-pressed="true">Accueil</button>
+          <button class="page-tab" type="button" data-main-page="games" aria-pressed="false">Jeux</button>
+        </div>
+        <div class="desktop-client" id="desktop-client" hidden>
+          <span class="desktop-version" id="desktop-version">Application REDSANT GROUP · V1.2</span>
+          <span class="desktop-update-status" id="desktop-update-status" role="status" aria-live="polite"></span>
+          <button class="desktop-update-button" id="desktop-update-button" type="button">Vérifier les mises à jour</button>
+          <button class="desktop-update-button" id="desktop-install-update" type="button" hidden>Redémarrer pour installer</button>
+        </div>
+      </nav>
+
+      <section class="games-view" id="catalogue-jeux" aria-labelledby="games-page-title" hidden>
+        <header class="games-hero">
+          <div>
+            <p class="eyebrow">Catalogue · REDSANT GROUP</p>
+            <h1 id="games-page-title">Les jeux du groupe.</h1>
+            <p class="games-hero-copy">Retrouve les projets en cours et les jeux terminés, réunis par studio.</p>
+          </div>
+          <nav class="games-status-nav" aria-label="Statut des jeux">
+            <a href="#games-in-progress">En cours <span>03 studios</span></a>
+            <a href="#games-completed">Terminés <span>03 studios</span></a>
+          </nav>
+        </header>
+
+        <section class="games-status-section" id="games-in-progress" aria-labelledby="games-in-progress-title">
+          <div class="games-status-head">
+            <div><p class="eyebrow">Développement · 01</p><h2 id="games-in-progress-title">En cours</h2><p>Les projets actuellement en création, classés selon leur studio.</p></div>
+            <span class="games-status-count">0 jeu</span>
+          </div>
+          <div class="studio-grid">
+            <article class="studio-card">
+              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/redsant-productions-mark.webp" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio</p><h3>RedSant Production</h3></div></div>
+              <div class="studio-empty"><span>Aucun jeu ajouté</span><p>Les jeux en cours et leurs images apparaîtront ici.</p></div>
+            </article>
+            <article class="studio-card games-studio-card">
+              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/redsant-games-logo.webp" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio</p><h3>RedSant Games</h3></div></div>
+              <div class="studio-empty"><span>Aucun jeu ajouté</span><p>Les jeux en cours et leurs images apparaîtront ici.</p></div>
+            </article>
+            <article class="studio-card shark-studio-card">
+              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/shark-studio-logo.svg" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio</p><h3>Shark Studio</h3></div></div>
+              <div class="studio-empty"><span>Aucun jeu ajouté</span><p>Les jeux en cours et leurs images apparaîtront ici.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="games-status-section completed-games" id="games-completed" aria-labelledby="games-completed-title">
+          <div class="games-status-head">
+            <div><p class="eyebrow">Catalogue · 02</p><h2 id="games-completed-title">Terminés</h2><p>Les jeux achevés, conservés dans le catalogue de leur studio.</p></div>
+            <span class="games-status-count">0 jeu</span>
+          </div>
+          <div class="studio-grid">
+            <article class="studio-card">
+              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/redsant-productions-mark.webp" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio</p><h3>RedSant Production</h3></div></div>
+              <div class="studio-empty"><span>Aucun jeu ajouté</span><p>Les jeux terminés et leurs images apparaîtront ici.</p></div>
+            </article>
+            <article class="studio-card games-studio-card">
+              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/redsant-games-logo.webp" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio</p><h3>RedSant Games</h3></div></div>
+              <div class="studio-empty"><span>Aucun jeu ajouté</span><p>Les jeux terminés et leurs images apparaîtront ici.</p></div>
+            </article>
+            <article class="studio-card shark-studio-card">
+              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/shark-studio-logo.svg" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio</p><h3>Shark Studio</h3></div></div>
+              <div class="studio-empty"><span>Aucun jeu ajouté</span><p>Les jeux terminés et leurs images apparaîtront ici.</p></div>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <div class="topline"><span>REDSANT GROUP · STUDIO</span><span class="topline-right"><i class="topline-mark"></i>DES UNIVERS EN MOUVEMENT <span class="version-label">V1.2</span></span></div>
 
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy" data-reveal>
@@ -352,7 +478,7 @@
           <div class="hero-actions">
             <a class="button" href="#univers">Explorer les univers</a>
             <a class="button button-soft" href="#groupe">À propos du groupe</a>
-            <button class="button button-install" id="install-app" type="button" hidden>Installer l’application</button>
+            <a class="button button-install" href="https://github.com/REDKILLYTY/redsant-group/releases/latest">Télécharger l’application Windows</a>
           </div>
         </div>
         <div class="hero-art" data-reveal>
@@ -480,7 +606,7 @@
       </section>
 
       <footer>
-        <span>© 2026 REDSANT GROUP · V1.1 · Tous droits réservés</span>
+        <span>© 2026 REDSANT GROUP · V1.2 · Tous droits réservés</span>
         <a href="#accueil">Retour en haut</a>
       </footer>
     </main>
@@ -498,6 +624,46 @@
         document.querySelectorAll('[data-reveal]').forEach((item) => observer.observe(item));
       } else {
         document.querySelectorAll('[data-reveal]').forEach((item) => item.classList.add('is-visible'));
+      }
+
+      const mainPage = document.querySelector('.main');
+      const gamesView = document.querySelector('#catalogue-jeux');
+      const pageTabs = Array.from(document.querySelectorAll('[data-main-page]'));
+      const setMainPage = (page, { updateHash = true, scroll = true } = {}) => {
+        const showGames = page === 'games';
+        mainPage.classList.toggle('games-view-active', showGames);
+        document.body.classList.toggle('games-page-active', showGames);
+        gamesView.hidden = !showGames;
+        pageTabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.mainPage === page)));
+        if (updateHash) {
+          const nextHash = showGames ? '#catalogue-jeux' : '#accueil';
+          if (window.location.hash !== nextHash) window.history.replaceState(null, '', nextHash);
+        }
+        if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      pageTabs.forEach((tab) => tab.addEventListener('click', () => setMainPage(tab.dataset.mainPage)));
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#catalogue-jeux') setMainPage('games', { updateHash: false, scroll: false });
+        else if (window.location.hash === '#accueil') setMainPage('home', { updateHash: false, scroll: false });
+      });
+      setMainPage(window.location.hash === '#catalogue-jeux' ? 'games' : 'home', { updateHash: false, scroll: false });
+
+      const desktopApi = window.redsantDesktop;
+      if (desktopApi) {
+        const desktopClient = document.querySelector('#desktop-client');
+        const desktopVersion = document.querySelector('#desktop-version');
+        const updateStatus = document.querySelector('#desktop-update-status');
+        const updateButton = document.querySelector('#desktop-update-button');
+        const installButton = document.querySelector('#desktop-install-update');
+        desktopClient.hidden = false;
+        desktopApi.getVersion().then((version) => { desktopVersion.textContent = `REDSANT GROUP · V${version}`; });
+        desktopApi.onUpdateStatus((status) => {
+          updateStatus.textContent = status.message || '';
+          installButton.hidden = status.state !== 'downloaded';
+          updateButton.disabled = ['checking', 'downloading'].includes(status.state);
+        });
+        updateButton.addEventListener('click', () => desktopApi.checkForUpdates());
+        installButton.addEventListener('click', () => desktopApi.installUpdate());
       }
 
       const pointerLight = document.querySelector('#pointer-light');
@@ -645,22 +811,6 @@
       navLinks.forEach((link) => link.addEventListener('click', requestNavigationSync));
       requestNavigationSync();
 
-      let installPrompt = null;
-      const installButton = document.querySelector('#install-app');
-      window.addEventListener('beforeinstallprompt', (event) => {
-        event.preventDefault();
-        installPrompt = event;
-        installButton.hidden = false;
-      });
-      installButton.addEventListener('click', async () => {
-        if (!installPrompt) return;
-        installPrompt.prompt();
-        await installPrompt.userChoice;
-        installPrompt = null;
-        installButton.hidden = true;
-      });
-      window.addEventListener('appinstalled', () => { installButton.hidden = true; });
-
       if ('serviceWorker' in navigator && location.protocol === 'https:') {
         navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload());
         window.addEventListener('load', async () => {
@@ -681,4 +831,3 @@
     </script>
   </body>
 </html>
-
