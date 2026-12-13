@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070b0e">
+    <meta name="description" content="REDSANT GROUP rassemble ses univers de création, de production et de jeux.">
+    <title>REDSANT GROUP — Des univers en mouvement</title>
+    <link rel="icon" type="image/png" href="assets/redsant-group-blanc.png">
+      <link rel="manifest" href="site.webmanifest">
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #070b0e;
+        --panel: #0c1317;
+        --panel-soft: #111b20;
+        --line: #25343b;
+        --text: #f3f7f8;
+        --muted: #95a5ab;
+        --blue: #9cdbeb;
+        --mint: #78e2ba;
+        --sidebar: 266px;
+        --radius: 24px;
+        --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --mono: "Courier New", monospace;
+        font-family: var(--sans);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+      body { min-width: 320px; margin: 0; background: radial-gradient(ellipse at 82% -8%, #0e455531 0, transparent 39%), radial-gradient(ellipse at 5% 52%, #0926321c 0, transparent 36%), var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; }
+      a { color: inherit; text-decoration: none; }
+      button { color: inherit; font: inherit; }
+      :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+      .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 4; display: flex; width: var(--sidebar); flex-direction: column; padding: 26px 20px 20px; border-right: 1px solid #25343b; background: #070d11eb; box-shadow: 18px 0 55px #0002; backdrop-filter: blur(18px); }
+      .brand { display: flex; min-height: 100px; align-items: center; padding: 0 10px 20px; border-bottom: 1px solid #24333a; }
+      .brand img { display: block; width: 154px; height: auto; mix-blend-mode: screen; }
+      .nav-scroll { min-height: 0; flex: 1; overflow-y: auto; padding-top: 30px; overscroll-behavior: contain; scrollbar-color: #34444b transparent; scrollbar-width: thin; scroll-behavior: smooth; }
+      .nav-label { margin: 0 0 11px 13px; color: #78878d; font: 11px/1.5 var(--mono); letter-spacing: .19em; }
+      .nav-group + .nav-group { margin-top: 31px; }
+      .nav-link { display: flex; min-height: 46px; align-items: center; gap: 13px; padding: 0 14px; border: 1px solid transparent; border-radius: 12px; color: #aab8bd; font-size: 14px; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+      .nav-link:hover { transform: translateX(2px); border-color: #263b44; background: #111d22; color: #fff; }
+      .nav-link.active { border-color: #33464e; background: linear-gradient(110deg, #dcebf0, #9fbfca); color: #101719; box-shadow: inset 3px 0 var(--mint), 0 8px 24px #0002; font-weight: 650; }
+      .nav-mark { width: 7px; height: 7px; flex: 0 0 auto; border: 1px solid #667981; border-radius: 2px; transform: rotate(45deg); }
+      .nav-link.active .nav-mark { border-color: #111a1d; background: #111a1d; }
+      .sidebar-bottom { padding: 19px 9px 0; border-top: 1px solid #24333a; }
+      .online { display: flex; align-items: center; gap: 10px; color: #b2c0c5; font-size: 13px; }
+      .online-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 15px #78e2ba90; }
+      .side-note { margin: 11px 0 0; color: #839096; font-size: 13px; line-height: 1.65; }
+
+      .main { min-height: 100vh; max-width: 1840px; margin: 0 auto 0 var(--sidebar); padding: 35px clamp(30px, 5vw, 78px) 76px; }
+      .topline { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #829197; font: 11px/1.5 var(--mono); letter-spacing: .17em; }
+      .topline-right { display: flex; align-items: center; gap: 10px; color: #b1c1c6; letter-spacing: .08em; }
+      .topline-mark { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
+      .version-label { padding: 3px 7px; border: 1px solid #354047; border-radius: 999px; color: #c5d0d4; font: 11px/1.3 var(--mono); letter-spacing: .06em; }
+      .hero { position: relative; display: grid; min-height: 590px; grid-template-columns: minmax(0, 1.12fr) minmax(270px, .88fr); align-items: center; gap: clamp(42px, 6vw, 90px); margin-top: 38px; padding: clamp(44px, 6vw, 82px); overflow: hidden; border: 1px solid #29404a; border-radius: 30px; background: radial-gradient(ellipse at 82% 18%, #1a708542 0, transparent 40%), radial-gradient(ellipse at 9% 92%, #164b5531 0, transparent 38%), linear-gradient(145deg, #101b20, #0a1115 67%); box-shadow: inset 0 1px 0 #ffffff08, 0 32px 100px #0005; }
+      .hero::after { position: absolute; right: 6%; bottom: -220px; width: 470px; height: 470px; border: 1px solid #acd9e314; border-radius: 50%; box-shadow: 0 0 0 52px #acd9e307, 0 0 0 104px #acd9e305; content: ""; pointer-events: none; animation: haloDrift 17s ease-in-out infinite; }
+      .hero-copy, .hero-art { position: relative; z-index: 1; }
+      .eyebrow { margin: 0 0 12px; color: var(--blue); font: 12px/1.5 var(--mono); letter-spacing: .18em; text-transform: uppercase; }
+      .hero h1 { max-width: 700px; margin: 0; font-size: clamp(3.4rem, 6.4vw, 6.5rem); font-weight: 650; letter-spacing: -.078em; line-height: .97; }
+      .hero h1 em { color: var(--blue); font-weight: 500; font-style: normal; text-shadow: 0 0 24px #a7c7d718; animation: textGlow 4.5s ease-in-out infinite; }
+      .hero-copy > p:not(.eyebrow) { max-width: 570px; margin: 25px 0 0; color: #a9b7bc; font-size: 18px; line-height: 1.82; }
+      .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 38px; }
+      .button { display: inline-flex; min-height: 51px; align-items: center; justify-content: center; padding: 0 19px; border: 1px solid #3b5059; border-radius: 14px; background: linear-gradient(140deg, #1a272d, #10171a); color: #edf4f6; font-size: 14px; font-weight: 580; transition: transform .2s, background .2s, border-color .2s, color .2s, box-shadow .2s; }
+      .button:hover { transform: translateY(-2px); border-color: #9cdbeb; background: linear-gradient(140deg, #253b45, #172329); color: #fff; box-shadow: 0 12px 26px #0003; }
+      .button-soft { border-color: transparent; background: transparent; color: #a7c7d7; }
+      .button-soft:hover { border-color: #343a3d; background: #141718; }
+      .button-install { border-color: #b8dce6; background: linear-gradient(135deg, #e4f2f5, #9cc8d4); color: #101719; font-weight: 650; box-shadow: 0 8px 24px #a7c7d71c; }
+      .button-install:hover { transform: translateY(-2px); border-color: #e4f4f7; background: linear-gradient(135deg, #eff9fb, #b9dbe5); color: #0b1113; box-shadow: 0 12px 28px #a7c7d733; }
+      .hero-art { justify-self: end; width: min(100%, 410px); padding: 13px; border: 1px solid #3b555f; border-radius: 22px; background: #071014; box-shadow: 0 28px 80px #0009, inset 0 1px 0 #ffffff10; transform: rotate(1deg); animation: heroFloat 7s ease-in-out infinite; }
+      .hero-art img { display: block; width: 100%; height: auto; border-radius: 12px; mix-blend-mode: screen; }
+      .hero-caption { display: flex; justify-content: space-between; gap: 10px; margin-top: 15px; color: #8b9a9f; font: 11px/1.5 var(--mono); letter-spacing: .09em; }
+
+      .section { position: relative; isolation: isolate; margin-top: 54px; padding: clamp(40px, 5vw, 72px); border: 1px solid #24353d; border-radius: 30px; background: radial-gradient(ellipse at 95% 0, #18343e25 0, transparent 33%), linear-gradient(145deg, #0e171b, #0a1114 72%); box-shadow: inset 0 1px 0 #ffffff06, 0 24px 70px #0003; }
+      .section::before { position: absolute; top: 0; left: clamp(40px, 5vw, 72px); width: 76px; height: 2px; border-radius: 99px; background: linear-gradient(90deg, var(--blue), transparent); content: ""; opacity: .8; }
+      .section-top { display: flex; align-items: end; justify-content: space-between; gap: 48px; margin-bottom: 48px; }
+      .section-top .eyebrow { margin-bottom: 11px; }
+      h2 { margin: 0; font-size: clamp(2.15rem, 3.8vw, 3.65rem); font-weight: 620; letter-spacing: -.065em; line-height: 1.05; }
+      .section-lead { max-width: 470px; margin: 0 0 5px; color: #9aabb1; font-size: 16px; line-height: 1.8; }
+      .group-univers-section { overflow: hidden; background: radial-gradient(ellipse at 87% 14%, #08768b24 0, transparent 34%), radial-gradient(ellipse at 12% 92%, #136b5830 0, transparent 38%), linear-gradient(145deg, #0f191e, #080e11 76%); }
+      .group-story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 34px; margin: 0 0 48px; padding: clamp(24px, 3vw, 36px); border: 1px solid #29424b; border-radius: 22px; background: linear-gradient(110deg, #12252b, #0e191d 58%, #101619); box-shadow: inset 0 1px 0 #ffffff08, 0 18px 48px #0002; }
+      .group-summary { max-width: 720px; margin: 0; color: #c1d0d4; font-size: 17px; line-height: 1.85; }
+      .group-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .group-value { display: flex; min-height: 80px; align-items: center; gap: 13px; padding: 13px 15px; border: 1px solid #2b424a; border-radius: 16px; background: #0a1317b8; }
+      .group-value-index { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid #397080; border-radius: 11px; color: var(--blue); font: 11px/1 var(--mono); }
+      .group-value strong { display: block; color: #eef6f7; font-size: 15px; font-weight: 650; letter-spacing: -.02em; }
+      .group-value small { display: block; margin-top: 2px; color: #94a8ae; font-size: 11px; line-height: 1.45; }
+      .universe-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin: 0 0 25px; padding: 0 0 22px; border-bottom: 1px solid #2a3c43; scroll-margin-top: 34px; }
+      .universe-heading .eyebrow { margin-bottom: 8px; }
+      .universe-heading h3 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 620; letter-spacing: -.06em; line-height: 1.05; }
+      .universe-heading-note { max-width: 430px; margin: 0 0 2px; color: #a4b3b8; font-size: 15px; line-height: 1.75; }
+
+      .universe-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+      .universe-card { position: relative; display: flex; min-height: 290px; flex-direction: column; padding: 27px 30px 29px; overflow: hidden; border: 1px solid #2d454e; border-radius: 22px; background: radial-gradient(ellipse at 89% 12%, #1689a51f 0, transparent 42%), linear-gradient(145deg, #142126, #0a1114 72%); box-shadow: inset 0 1px 0 #ffffff08, 0 18px 48px #0002; transition: transform .22s, border-color .22s, box-shadow .22s; }
+      .universe-card.games { background: radial-gradient(ellipse at 88% 12%, #18a48624 0, transparent 43%), linear-gradient(145deg, #13211f, #0a1114 72%); }
+      .universe-card:hover { transform: translateY(-4px); border-color: #69b4c4; box-shadow: inset 0 1px 0 #ffffff12, 0 22px 52px #0005; }
+      .universe-card::before { position: absolute; top: 0; left: 30px; width: 58px; height: 2px; border-radius: 99px; background: linear-gradient(90deg, var(--blue), transparent); content: ""; }
+      .universe-card.games::before { background: linear-gradient(90deg, var(--mint), transparent); }
+      .universe-card::after { position: absolute; right: -68px; bottom: -116px; width: 275px; height: 275px; border: 1px solid #ffffff12; border-radius: 50%; box-shadow: 0 0 0 34px #ffffff04, 0 0 0 68px #ffffff03; content: ""; pointer-events: none; }
+      .card-top { position: relative; z-index: 1; display: flex; min-height: 80px; align-items: center; justify-content: space-between; gap: 20px; color: #a4b6bb; font: 11px/1.5 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+      .universe-logo { display: block; width: 78px; height: 78px; flex: 0 0 auto; padding: 8px; border: 1px solid #dfe9eb; border-radius: 17px; background: #f2f4f2; object-fit: contain; box-shadow: 0 8px 22px #0004; }
+      .universe-logo.games-mark { border-color: #739c96; background: transparent; filter: invert(1); mix-blend-mode: screen; box-shadow: none; }
+      .universe-card h3 { position: relative; z-index: 1; margin: 22px 0 8px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 650; letter-spacing: -.05em; }
+      .universe-card p { position: relative; z-index: 1; max-width: 430px; margin: 0; color: #929a9e; font-size: 15px; line-height: 1.7; }
+      .tags { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 22px; }
+      .tag { padding: 5px 9px; border: 1px solid #343a3d; border-radius: 999px; color: #aab3b7; font-size: 12px; }
+      .sites-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+      .site-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #2b3c43; border-radius: 20px; background: linear-gradient(145deg, #111a1e, #0b1013); transition: transform .22s, border-color .22s, box-shadow .22s; }
+      .site-card:hover { transform: translateY(-4px); border-color: #5a7a86; box-shadow: 0 18px 42px #0006; }
+      .site-card-media { display: grid; aspect-ratio: 1.75; place-items: center; overflow: hidden; background: radial-gradient(ellipse at center, #142a33 0, #090e11 68%); }
+      a.site-card-media img { transition: transform .28s ease; }
+      .site-card:hover .site-card-media img { transform: scale(1.025); }
+      .site-card-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+      .site-card-media.logo-media { background: radial-gradient(ellipse at 50% 50%, #263b4a70 0, transparent 62%), #101112; }
+      .site-card-media.logo-media img { width: 156px; height: 156px; max-width: 72%; max-height: 82%; object-fit: contain; }
+      .site-card-media.logo-media img.sheam-logo, .site-card-media.logo-media img.sharkgpt-logo { border-radius: 50%; }
+      .site-card-media.production-mark { background: radial-gradient(ellipse at 50% 50%, #a7c7d718 0, transparent 65%), #0b0c0d; }
+      .site-card-media.production-mark img { width: 132px; height: 132px; padding: 8px; border-radius: 14px; background: #f5f5f2; }
+      .site-card-body { display: flex; flex: 1; flex-direction: column; padding: 25px 27px 27px; }
+      .site-card-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #8e989c; font: 12px/1.5 var(--mono); letter-spacing: .11em; text-transform: uppercase; }
+      .site-pill { padding: 4px 8px; border: 1px solid #343a3d; border-radius: 999px; color: #aab3b7; font: 12px/1.4 var(--sans); letter-spacing: 0; text-transform: none; }
+      .site-card h3 { margin: 12px 0 6px; font-size: 21px; font-weight: 600; letter-spacing: -.04em; }
+      .site-card p { margin: 0; color: #929a9e; font-size: 15px; line-height: 1.65; }
+      .site-visit { display: inline-flex; width: 100%; min-height: 52px; align-items: center; justify-content: space-between; gap: 18px; margin-top: 25px; padding: 11px 18px; border: 1px solid #8ad9e8; border-radius: 14px; background: linear-gradient(115deg, #b5eef2, #6cc5db); color: #071317; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: inset 0 1px 0 #ffffff99, 0 10px 26px #2ca6c326; transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease; }
+      .site-visit::after { color: #123744; content: "↗"; font-size: 17px; line-height: 1; transition: transform .2s ease; }
+      .site-visit:hover { transform: translateY(-2px); border-color: #d3f8fb; background: linear-gradient(115deg, #d0f7f8, #8bdbeb); box-shadow: inset 0 1px 0 #ffffff, 0 14px 30px #2ca6c33b; }
+      .site-visit:hover::after { transform: translate(2px, -2px); }
+      .site-visit:active { transform: translateY(0); }
+      .placeholder-state { margin-top: auto; padding-top: 21px; color: #8e989c; font-size: 13px; }
+      .site-placeholder { border-style: dashed; background: linear-gradient(145deg, #121719, #0d0f10 70%); }
+      .placeholder-visual { display: grid; aspect-ratio: 1.85; place-items: center; overflow: hidden; background: radial-gradient(ellipse at center, #a7c7d714 0, transparent 52%); }
+      .games-logo { display: block; width: min(220px, 68%); max-height: 92%; object-fit: contain; filter: invert(1); mix-blend-mode: screen; animation: gamesFloat 6s ease-in-out infinite; }
+
+      .vision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .vision-card { min-height: 190px; padding: 24px; border: 1px solid #2b3c43; border-radius: 18px; background: linear-gradient(145deg, #10191d, #0b1012); }
+      .vision-card span { color: var(--blue); font: 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+      .vision-card h3 { margin: 20px 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -.025em; }
+      .vision-card p { margin: 0; color: #929a9e; font-size: 15px; line-height: 1.65; }
+
+      .production-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 42px; margin-top: 54px; padding: clamp(34px, 4.5vw, 56px); border: 1px solid #354047; border-radius: 28px; background: radial-gradient(ellipse at 90% 15%, #1b71802b 0, transparent 35%), linear-gradient(145deg, #101b20, #0c1215); box-shadow: inset 0 1px 0 #ffffff08, 0 24px 70px #0003; }
+      .production-panel .eyebrow { margin-bottom: 9px; }
+      .production-panel h2 { max-width: 720px; }
+      .production-panel p:not(.eyebrow) { max-width: 710px; margin: 13px 0 0; color: #9da5a8; font-size: 16px; line-height: 1.75; }
+      .production-badge { width: 150px; height: 150px; display: grid; place-items: center; border: 1px solid #3a4245; border-radius: 50%; background: #0c0e0f; color: var(--blue); font: 12px/1.6 var(--mono); letter-spacing: .12em; text-align: center; text-transform: uppercase; }
+      .production-badge span { display: block; width: 86px; height: 86px; margin: auto auto 7px; background: url("assets/redsant-group-blanc.png") center / contain no-repeat; mix-blend-mode: screen; }
+      .production-badge b { display: block; font-weight: 400; }
+
+      @keyframes heroFloat { 0%, 100% { transform: rotate(1deg) translateY(0); } 50% { transform: rotate(-.5deg) translateY(-9px); } }
+      @keyframes haloDrift { 0%, 100% { transform: translate(0, 0) scale(1); opacity: .8; } 50% { transform: translate(-13px, -10px) scale(1.035); opacity: 1; } }
+      @keyframes textGlow { 0%, 100% { text-shadow: 0 0 18px #a7c7d714; } 50% { text-shadow: 0 0 30px #a7c7d738; } }
+      @keyframes gamesFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.025); } }
+
+      footer { display: flex; justify-content: space-between; gap: 18px; margin-top: 42px; padding-top: 20px; border-top: 1px solid #242729; color: #839096; font-size: 12px; }
+      footer a { color: #a3adb1; text-decoration: underline; text-decoration-color: #555d60; text-underline-offset: 4px; }
+      footer a:hover { color: white; }
+      [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+      [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+      @media (max-width: 1280px) {
+        .group-univers-section > .section-top { display: block; }
+        .group-univers-section > .section-top .section-lead { max-width: 620px; margin-top: 14px; }
+        .group-values { grid-template-columns: 1fr; gap: 9px; }
+        .universe-card h3 { font-size: clamp(1.35rem, 2.1vw, 1.8rem); }
+      }
+      @media (max-width: 980px) {
+        .hero { grid-template-columns: 1fr; gap: 28px; }
+        .hero-art { justify-self: start; width: min(100%, 310px); }
+        .group-story { grid-template-columns: 1fr; gap: 22px; }
+        .section-top { display: block; }
+        .section-lead { margin-top: 14px; }
+        .universe-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+      }
+      @media (max-width: 820px) {
+        :root { --sidebar: 0px; }
+        .sidebar { position: sticky; inset: 0 0 auto; width: 100%; height: auto; flex-direction: row; align-items: center; gap: 16px; padding: 9px 16px; border-right: 0; border-bottom: 1px solid #252729; }
+        .brand { min-height: 0; width: 120px; flex: 0 0 auto; padding: 0; border: 0; }
+        .brand img { width: 120px; }
+        .nav-scroll { display: flex; min-height: auto; flex: 1; align-items: center; gap: 4px; overflow-x: auto; overflow-y: hidden; padding: 0; scrollbar-width: none; }
+        .nav-group { display: contents; }
+        .nav-group + .nav-group { margin: 0; }
+        .nav-label, .sidebar-bottom { display: none; }
+        .nav-link { min-height: 37px; flex: 0 0 auto; padding: 0 11px; font-size: 13px; }
+        .nav-mark { display: none; }
+        .main { margin-left: 0; padding: 20px clamp(16px, 4vw, 36px) 34px; }
+      }
+      @media (max-width: 560px) {
+        .sidebar { gap: 10px; padding-inline: 10px; }
+        .brand, .brand img { width: 96px; }
+        .nav-scroll { gap: 0; }
+        .nav-link { min-height: 34px; padding: 0 9px; font-size: 12px; }
+        .main { padding-top: 15px; }
+        .topline { align-items: flex-start; flex-wrap: wrap; gap: 6px; font-size: 11px; letter-spacing: .08em; }
+        .topline-right { font-size: 11px; }
+        .hero { min-height: 0; margin-top: 17px; padding: 27px 22px 30px; }
+        .hero h1 { font-size: clamp(3rem, 13vw, 4.5rem); }
+        .hero-copy > p:not(.eyebrow) { font-size: 16px; }
+        .hero-actions { gap: 8px; }
+        .button { min-height: 42px; padding-inline: 13px; font-size: 13px; }
+        .section { margin-top: 26px; padding: 30px 22px; }
+        .section-top { margin-bottom: 30px; }
+        h2 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+        .group-story { gap: 18px; margin-bottom: 34px; padding: 21px; }
+        .group-summary { font-size: 15px; }
+        .group-values { grid-template-columns: 1fr; gap: 9px; }
+        .group-value { min-height: 68px; }
+        .universe-heading { margin-bottom: 18px; padding-bottom: 17px; }
+        .universe-grid, .vision-grid { grid-template-columns: 1fr; }
+        .sites-grid { grid-template-columns: 1fr; }
+        .universe-grid, .sites-grid, .vision-grid { gap: 15px; }
+        .universe-card { min-height: 250px; padding: 23px; }
+        .universe-card::before { left: 23px; }
+        .card-top { min-height: 70px; }
+        .universe-logo { width: 68px; height: 68px; border-radius: 15px; }
+        .universe-card h3 { margin-top: 19px; }
+        .site-card-media.production-mark img { width: 120px; height: 120px; }
+        .site-card-media.logo-media img { width: 140px; height: 140px; }
+        .site-visit { align-self: stretch; }
+        .site-card-body { padding: 20px; }
+        .production-panel { grid-template-columns: 1fr; gap: 24px; margin-top: 26px; padding: 28px 22px; }
+        footer { margin-top: 30px; }
+        .production-badge { width: 110px; height: 110px; }
+        .production-badge span { width: 58px; height: 58px; }
+        footer { flex-wrap: wrap; font-size: 12px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+        [data-reveal] { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" aria-label="REDSANT GROUP — accueil">
+        <img src="assets/redsant-group-blanc.png" alt="REDSANT GROUP">
+      </a>
+      <nav class="nav-scroll">
+        <div class="nav-group">
+          <p class="nav-label">STUDIO</p>
+          <a class="nav-link active" href="#accueil"><span class="nav-mark"></span>Accueil</a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">LE GROUPE</p>
+          <a class="nav-link" href="#groupe"><span class="nav-mark"></span>Présentation</a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">NOS UNIVERS</p>
+          <a class="nav-link" href="#univers"><span class="nav-mark"></span>Les univers</a>
+          <a class="nav-link" href="#production"><span class="nav-mark"></span>Production</a>
+          <a class="nav-link" href="#jeux"><span class="nav-mark"></span>Jeux</a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">ACCÈS DIRECT</p>
+          <a class="nav-link" href="#sites"><span class="nav-mark"></span>Nos sites</a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">LA SIGNATURE</p>
+          <a class="nav-link" href="#vision"><span class="nav-mark"></span>Notre vision</a>
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="online"><span class="online-dot"></span>Univers créatifs</div>
+        <p class="side-note">Des histoires à imaginer.<br>Des mondes à découvrir.</p>
+      </div>
+    </aside>
+
+    <main class="main" id="accueil">
+      <div class="topline"><span>REDSANT GROUP · STUDIO</span><span class="topline-right"><i class="topline-mark"></i>DES UNIVERS EN MOUVEMENT <span class="version-label">V1.1</span></span></div>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow">Une vision · Plusieurs univers</p>
+          <h1 id="page-title">Des idées.<br>Des mondes.<br><em>Des histoires.</em></h1>
+          <p>REDSANT GROUP rassemble des univers créatifs autour d’une même envie : imaginer, produire et partager des expériences qui laissent une empreinte.</p>
+          <div class="hero-actions">
+            <a class="button" href="#univers">Explorer les univers</a>
+            <a class="button button-soft" href="#groupe">À propos du groupe</a>
+            <button class="button button-install" id="install-app" type="button" hidden>Installer l’application</button>
+          </div>
+        </div>
+        <div class="hero-art" data-reveal>
+          <img src="assets/redsant-group-blanc.png" alt="Logo blanc du REDSANT GROUP">
+          <div class="hero-caption"><span>Création &amp; production</span><span>REDSANT</span></div>
+        </div>
+      </section>
+
+      <section class="section group-univers-section" id="groupe" aria-labelledby="groupe-title">
+        <div class="section-top" data-reveal>
+          <div><p class="eyebrow">L’esprit du groupe</p><h2 id="groupe-title">Une maison, plusieurs horizons.</h2></div>
+          <p class="section-lead">Du récit à l’expérience interactive, REDSANT GROUP fait dialoguer des passions créatives qui partagent la même signature.</p>
+        </div>
+        <div class="group-story" data-reveal>
+          <p class="group-summary">Chaque univers possède son langage, son rythme et sa manière de rencontrer le public. REDSANT GROUP les rassemble sous une identité commune, ouverte aux idées nouvelles et aux projets qui prennent forme.</p>
+          <div class="group-values" aria-label="Les valeurs du groupe">
+            <div class="group-value"><span class="group-value-index" aria-hidden="true">01</span><div><strong>Création</strong><small>Une impulsion commune</small></div></div>
+            <div class="group-value"><span class="group-value-index" aria-hidden="true">02</span><div><strong>Production</strong><small>Des idées qui prennent forme</small></div></div>
+          </div>
+        </div>
+        <div class="universe-heading" id="univers" data-reveal>
+          <div><p class="eyebrow">Catalogue · 02 univers</p><h3 id="univers-title">Les univers Redsant.</h3></div>
+          <p class="universe-heading-note">Deux portes d’entrée, une même curiosité pour les histoires et les mondes à découvrir.</p>
+        </div>
+        <div class="universe-grid" aria-labelledby="univers-title">
+          <article class="universe-card" id="production" data-reveal>
+            <div class="card-top"><span>01 · Image &amp; récit</span><img class="universe-logo" src="assets/redsant-productions-mark.webp" alt="" loading="lazy" decoding="async"></div>
+            <h3>REDSANT PRODUCTION</h3>
+            <p>Des films, des séries et des projets audiovisuels imaginés pour raconter des histoires singulières.</p>
+            <div class="tags"><span class="tag">Films</span><span class="tag">Séries</span><span class="tag">Musique</span></div>
+          </article>
+          <article class="universe-card games" id="jeux" data-reveal>
+            <div class="card-top"><span>02 · Création interactive</span><img class="universe-logo games-mark" src="assets/redsant-games-logo.webp" alt="" loading="lazy" decoding="async"></div>
+            <h3>REDSANT GAMES</h3>
+            <p>Des mondes à explorer, des idées à jouer et des expériences faites pour donner envie d’y revenir.</p>
+            <div class="tags"><span class="tag">Jeux</span><span class="tag">Univers</span><span class="tag">Expériences</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="sites" aria-labelledby="sites-title">
+        <div class="section-top" data-reveal>
+          <div><p class="eyebrow">Accès direct · Sites &amp; partenaires</p><h2 id="sites-title">Tous les univers, au même endroit.</h2></div>
+          <p class="section-lead">Retrouve REDSANT PRODUCTION, SHEAM et SHARKGPT. Un emplacement est prévu pour REDSANT GAMES.</p>
+        </div>
+        <div class="sites-grid">
+          <article class="site-card" data-reveal>
+            <a class="site-card-media logo-media production-mark" href="https://redsant-productions.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site REDSANT PRODUCTION">
+              <img src="assets/redsant-productions-mark.webp" alt="Logo RedSant Productions" loading="lazy" decoding="async">
+            </a>
+            <div class="site-card-body">
+              <div class="site-card-meta"><span>Studio audiovisuel</span><span class="site-pill">Production</span></div>
+              <h3>REDSANT PRODUCTION</h3>
+              <p>Séries, films, musiques, logiciels et jeux du studio.</p>
+              <a class="site-visit" href="https://redsant-productions.netlify.app/" target="_blank" rel="noopener noreferrer">Visiter le site</a>
+            </div>
+          </article>
+          <article class="site-card" data-reveal>
+            <a class="site-card-media logo-media" href="https://sheam-8d0b0.web.app/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site Sheam">
+              <img class="partner-logo sheam-logo" src="assets/sheam-logo.png" alt="Logo Sheam" loading="lazy" decoding="async">
+            </a>
+            <div class="site-card-body">
+              <div class="site-card-meta"><span>Jeux &amp; création</span><span class="site-pill">Plateforme</span></div>
+              <h3>SHEAM</h3>
+              <p>Tous tes jeux, au même endroit. Découvre les jeux et les créations de la communauté.</p>
+              <a class="site-visit" href="https://sheam-8d0b0.web.app/" target="_blank" rel="noopener noreferrer">Visiter Sheam</a>
+            </div>
+          </article>
+          <article class="site-card" data-reveal>
+            <a class="site-card-media logo-media" href="https://redkillyty.github.io/SharkGPT/index.html" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site SharkGPT">
+              <img class="partner-logo sharkgpt-logo" src="assets/sharkgpt-logo.png" alt="Logo SharkGPT" loading="lazy" decoding="async">
+            </a>
+            <div class="site-card-body">
+              <div class="site-card-meta"><span>Assistant de création</span><span class="site-pill">IA locale</span></div>
+              <h3>SHARKGPT</h3>
+              <p>Un atelier pour imaginer, coder et développer tes projets.</p>
+              <a class="site-visit" href="https://redkillyty.github.io/SharkGPT/index.html" target="_blank" rel="noopener noreferrer">Visiter SharkGPT</a>
+            </div>
+          </article>
+          <article class="site-card site-placeholder" id="games-site" data-reveal>
+            <div class="placeholder-visual"><img class="games-logo" src="assets/redsant-games-logo.webp" alt="Logo REDSANT GAMES" loading="lazy" decoding="async"></div>
+            <div class="site-card-body">
+              <div class="site-card-meta"><span>Emplacement réservé</span><span class="site-pill">À venir</span></div>
+              <h3>REDSANT GAMES</h3>
+              <p>Le lien du site REDSANT GAMES sera ajouté ici dès que son adresse sera disponible.</p>
+              <span class="placeholder-state">Emplacement prêt</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="vision" aria-labelledby="vision-title">
+        <div class="section-top" data-reveal>
+          <div><p class="eyebrow">La signature Redsant</p><h2 id="vision-title">Le goût des idées qui vivent.</h2></div>
+          <p class="section-lead">Chaque projet part d’une envie simple : créer un univers auquel on a plaisir à revenir.</p>
+        </div>
+        <div class="vision-grid">
+          <article class="vision-card" data-reveal><span>01 · Le regard</span><h3>Une identité singulière</h3><p>Un angle, une voix, une manière de voir le monde.</p></article>
+          <article class="vision-card" data-reveal><span>02 · La création</span><h3>Des idées en mouvement</h3><p>Des concepts qui grandissent et trouvent leur forme.</p></article>
+          <article class="vision-card" data-reveal><span>03 · La rencontre</span><h3>Des histoires à partager</h3><p>Des univers conçus pour trouver leur public.</p></article>
+        </div>
+      </section>
+
+      <section class="production-panel" data-reveal aria-labelledby="production-panel-title">
+        <div>
+          <p class="eyebrow">REDSANT GROUP</p>
+          <h2 id="production-panel-title">Une idée peut ouvrir tout un univers.</h2>
+          <p>Production audiovisuelle, musique et jeux : REDSANT GROUP fait place à plusieurs formes de création, rassemblées par une même envie de raconter et d’imaginer.</p>
+        </div>
+        <div class="production-badge" aria-hidden="true"><div><span></span><b>Le groupe</b></div></div>
+      </section>
+
+      <footer>
+        <span>© 2026 REDSANT GROUP · V1.1 · Tous droits réservés</span>
+        <a href="#accueil">Retour en haut</a>
+      </footer>
+    </main>
+
+    <script>
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        }), { threshold: 0.12 });
+        document.querySelectorAll('[data-reveal]').forEach((item) => observer.observe(item));
+      } else {
+        document.querySelectorAll('[data-reveal]').forEach((item) => item.classList.add('is-visible'));
+      }
+
+      const nav = document.querySelector('.nav-scroll');
+      const navLinks = Array.from(nav.querySelectorAll('.nav-link'));
+      const navSections = navLinks.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+      let navFrame = 0;
+      const syncNavigation = () => {
+        navFrame = 0;
+        const marker = Math.min(220, Math.round(window.innerHeight * 0.28));
+        let current = navSections[0];
+        navSections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= marker) current = section;
+        });
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+          current = navSections[navSections.length - 1];
+        }
+        const currentLink = navLinks.find((link) => link.hash === `#${current.id}`);
+        if (!currentLink) return;
+        navLinks.forEach((link) => {
+          const isCurrent = link === currentLink;
+          link.classList.toggle('active', isCurrent);
+          if (isCurrent) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        const navBox = nav.getBoundingClientRect();
+        const linkBox = currentLink.getBoundingClientRect();
+        if (window.innerWidth > 820) {
+          if (linkBox.top < navBox.top + 6) nav.scrollBy({ top: linkBox.top - navBox.top - 14, behavior: 'smooth' });
+          else if (linkBox.bottom > navBox.bottom - 6) nav.scrollBy({ top: linkBox.bottom - navBox.bottom + 14, behavior: 'smooth' });
+        } else {
+          if (linkBox.left < navBox.left + 6) nav.scrollBy({ left: linkBox.left - navBox.left - 14, behavior: 'smooth' });
+          else if (linkBox.right > navBox.right - 6) nav.scrollBy({ left: linkBox.right - navBox.right + 14, behavior: 'smooth' });
+        }
+      };
+      const requestNavigationSync = () => {
+        if (!navFrame) navFrame = window.requestAnimationFrame(syncNavigation);
+      };
+      window.addEventListener('scroll', requestNavigationSync, { passive: true });
+      window.addEventListener('resize', requestNavigationSync);
+      navLinks.forEach((link) => link.addEventListener('click', requestNavigationSync));
+      requestNavigationSync();
+
+      let installPrompt = null;
+      const installButton = document.querySelector('#install-app');
+      window.addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault();
+        installPrompt = event;
+        installButton.hidden = false;
+      });
+      installButton.addEventListener('click', async () => {
+        if (!installPrompt) return;
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        installButton.hidden = true;
+      });
+      window.addEventListener('appinstalled', () => { installButton.hidden = true; });
+
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload());
+        window.addEventListener('load', async () => {
+          try {
+            const registration = await navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' });
+            const checkForUpdates = () => {
+              if (document.visibilityState === 'visible') registration.update().catch(() => {});
+            };
+            checkForUpdates();
+            window.setInterval(checkForUpdates, 5 * 60 * 1000);
+            window.addEventListener('focus', checkForUpdates);
+            document.addEventListener('visibilitychange', checkForUpdates);
+          } catch (error) {
+            console.info('L’application reste disponible en ligne.', error);
+          }
+        }, { once: true });
+      }
+    </script>
+  </body>
+</html>

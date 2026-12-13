@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "REDSANT GROUP",
+  "short_name": "REDSANT",
+  "description": "Les univers REDSANT GROUP, réunis dans une application installable.",
+  "start_url": "./?source=application",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#070b0e",
+  "theme_color": "#070b0e",
+  "icons": [
+    {
+      "src": "./assets/redsant-group-app-icon-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
