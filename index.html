@@ -376,7 +376,312 @@
         .pointer-light { display: none !important; }
         [data-reveal] { opacity: 1; transform: none; }
       }
-    </style>
+    
+/* REDSANT GROUP · signature premium */
+      :root {
+        --bg: #060707;
+        --panel: #0c0e0e;
+        --panel-soft: #131615;
+        --line: #302d25;
+        --text: #f4f1e9;
+        --muted: #a7a296;
+        --blue: #d7c18d;
+        --mint: #8bc7b6;
+        --radius: 28px;
+      }
+      body {
+        background:
+          radial-gradient(ellipse at 84% -9%, #78653b26 0, transparent 37%),
+          radial-gradient(ellipse at -8% 53%, #12403c24 0, transparent 42%),
+          linear-gradient(180deg, #080a0a 0%, #050606 53%, #090a09 100%);
+      }
+      :focus-visible { outline-color: #e5cf98; }
+      .sidebar {
+        border-right-color: #302d25;
+        background: #070808f2;
+        box-shadow: 16px 0 52px #0008;
+      }
+      .brand { border-bottom-color: #302d25; }
+      .brand img { width: 166px; }
+      .nav-label { color: #a9986c; }
+      .nav-group + .nav-group { margin-top: 34px; }
+      .nav-link { min-height: 48px; border-radius: 13px; }
+      .nav-link:hover { border-color: #554932; background: #171816; }
+      .nav-link.active {
+        border-color: #d6c18c;
+        background: linear-gradient(112deg, #f0e5c7, #c8ae75);
+        color: #191812;
+        box-shadow: inset 3px 0 #796340, 0 10px 28px #0005;
+      }
+      .nav-link.active .nav-mark { border-color: #4a3e27; background: #4a3e27; }
+      .sidebar-bottom { border-top-color: #302d25; }
+      .online { color: #c3bda9; }
+      .online-dot { box-shadow: 0 0 16px #8bc7b680; }
+      .page-switcher {
+        border-bottom-color: #302d25;
+        background: #070808ed;
+        box-shadow: 0 12px 34px #0005;
+      }
+      .page-switcher-tabs { border-color: #403a2d; background: #0d0f0f; }
+      .page-tab { color: #b6b1a3; }
+      .page-tab:hover { color: #f4f1e9; }
+      .page-tab[aria-pressed="true"] {
+        background: linear-gradient(135deg, #f0e5c7, #c7ac72);
+        color: #171711;
+        box-shadow: 0 8px 22px #b99b5130;
+      }
+      .desktop-client { color: #ada894; }
+      .desktop-update-status { color: #a7cfc2; }
+      .desktop-update-button { border-color: #4a4332; background: #131514; color: #dfd7c3; }
+      .desktop-update-button:hover { border-color: #d7c18d; background: #1c1c18; }
+      .topline {
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #302d25;
+        color: #a99c77;
+        letter-spacing: .19em;
+      }
+      .topline-right { color: #d0c8b3; }
+      .topline-mark { background: var(--mint); }
+      .version-label { border-color: #514832; color: #d9c99d; }
+      .hero {
+        min-height: 650px;
+        grid-template-columns: minmax(0, 1.28fr) minmax(270px, .72fr);
+        gap: clamp(40px, 5vw, 78px);
+        margin-top: 0;
+        padding: clamp(54px, 7vw, 104px);
+        border-color: #4b4330;
+        border-radius: 34px;
+        background:
+          radial-gradient(ellipse at 86% 16%, #76633b42 0, transparent 38%),
+          radial-gradient(ellipse at 10% 100%, #14504a35 0, transparent 41%),
+          linear-gradient(142deg, #141615 0%, #0c0e0e 55%, #090b0b 100%);
+        box-shadow: inset 0 1px 0 #ffffff0d, 0 34px 100px #0007;
+      }
+      .hero::before {
+        position: absolute;
+        inset: 12px;
+        border: 1px solid #d6c18c18;
+        border-radius: 25px;
+        content: "";
+        pointer-events: none;
+      }
+      .hero::after {
+        border-color: #d6c18c1c;
+        box-shadow: 0 0 0 52px #d6c18c08, 0 0 0 104px #d6c18c05;
+      }
+      .eyebrow { color: #d9c38f; }
+      .hero h1 { max-width: 760px; font-size: clamp(3.8rem, 6.2vw, 6.2rem); font-weight: 590; letter-spacing: -.082em; }
+      .hero h1 em {
+        color: #e3cd98;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.01em;
+        font-weight: 400;
+        font-style: italic;
+        letter-spacing: -.075em;
+        text-shadow: 0 0 32px #d7c18d28;
+      }
+      .hero-copy > p:not(.eyebrow) { max-width: 580px; color: #b9b5aa; font-size: 17px; line-height: 1.85; }
+      .hero-actions { gap: 12px; margin-top: 34px; }
+      .button { border-color: #4a4435; border-radius: 13px; background: linear-gradient(145deg, #1a1b18, #101211); color: #eee9dc; }
+      .button:hover { border-color: #d7c18d; background: linear-gradient(145deg, #27251e, #161715); box-shadow: 0 14px 30px #0005; }
+      .button-soft { color: #cec4a9; }
+      .button-soft:hover { border-color: #514832; background: #171815; }
+      .button-install {
+        border-color: #ead9aa;
+        background: linear-gradient(135deg, #f2e7ca, #c6ad76 75%, #ac925c);
+        color: #17160f;
+        box-shadow: inset 0 1px 0 #fff9e8, 0 12px 30px #b4974b30;
+      }
+      .button-install:hover { border-color: #fff2ce; background: linear-gradient(135deg, #fff4d8, #d6bd82); color: #11110d; }
+      .hero-art {
+        width: min(100%, 470px);
+        padding: 18px;
+        border-color: #81704a;
+        border-radius: 27px;
+        background: linear-gradient(145deg, #191a16, #090b0b 72%);
+        box-shadow: 0 34px 88px #000a, inset 0 1px 0 #fff2;
+        transform: none;
+      }
+      .hero-art img { border-radius: 16px; }
+      .hero-caption { margin: 15px 3px 0; padding-top: 13px; border-top: 1px solid #ffffff17; color: #b6ad98; }
+      .section {
+        margin-top: 68px;
+        padding: clamp(46px, 5.6vw, 82px);
+        border-color: #302e27;
+        border-radius: 32px;
+        background:
+          radial-gradient(ellipse at 95% 0, #75613a20 0, transparent 34%),
+          linear-gradient(145deg, #101211, #090b0b 74%);
+        box-shadow: inset 0 1px 0 #ffffff08, 0 28px 80px #0004;
+      }
+      .section-top { gap: 56px; margin-bottom: 54px; }
+      h2 { color: #f1eee5; font-weight: 570; letter-spacing: -.07em; }
+      .section-lead { color: #b0ad9f; }
+      .group-univers-section {
+        background:
+          radial-gradient(ellipse at 87% 14%, #806b3c23 0, transparent 36%),
+          radial-gradient(ellipse at 10% 95%, #15504828 0, transparent 40%),
+          linear-gradient(145deg, #111412, #090b0b 76%);
+      }
+      .group-story {
+        border-color: #4a422f;
+        border-radius: 24px;
+        background: linear-gradient(112deg, #1b1b16, #111412 58%, #101313);
+        box-shadow: inset 0 1px 0 #ffffff0c, 0 20px 52px #0003;
+      }
+      .group-summary { color: #d0ccbf; }
+      .group-value { border-color: #403b2e; background: #0c0e0dd9; transition: transform .2s, border-color .2s, background .2s; }
+      .group-value:hover { transform: translateY(-2px); border-color: #8c7950; background: #151612; }
+      .group-value-index { border-color: #766344; color: #dfca96; }
+      .group-value small { color: #aaa590; }
+      .universe-heading { border-bottom-color: #403a2d; }
+      .universe-heading-note { color: #b4b1a5; }
+      .universe-card {
+        min-height: 316px;
+        border-color: #3a392f;
+        border-radius: 24px;
+        background:
+          radial-gradient(ellipse at 91% 9%, #b39a5a20 0, transparent 42%),
+          linear-gradient(145deg, #171916, #0b0d0d 74%);
+        box-shadow: inset 0 1px 0 #ffffff09, 0 22px 54px #0003;
+      }
+      .universe-card.games { background: radial-gradient(ellipse at 90% 8%, #28766427 0, transparent 44%), linear-gradient(145deg, #141a17, #0b0d0d 74%); }
+      .universe-card:hover { border-color: #a18b57; box-shadow: inset 0 1px 0 #ffffff12, 0 24px 58px #0006; }
+      .card-top { color: #b7ad94; }
+      .universe-logo { width: 86px; height: 86px; border-color: #d9d1bd; border-radius: 18px; box-shadow: 0 12px 28px #0006; }
+      .universe-logo.games-mark { border-color: #6b978b; }
+      .universe-card h3 { font-weight: 630; }
+      .universe-card p { color: #a9aaa1; }
+      .tags { gap: 9px; }
+      .tag { border-color: #474338; color: #c0bba9; }
+      .card-hint, .universe-card.games .card-hint { color: #dbc58f; }
+      .card-hint-icon, .universe-card.games .card-hint-icon { border-color: #88744b; }
+      .sites-grid { gap: 24px; }
+      .site-card {
+        border-color: #35332b;
+        border-radius: 24px;
+        background: linear-gradient(145deg, #121412, #090b0b 78%);
+        box-shadow: 0 18px 48px #0003;
+      }
+      .site-card:hover { border-color: #9c8756; box-shadow: 0 24px 56px #0006; }
+      .site-card-media { background: radial-gradient(ellipse at center, #30301e 0, #111313 64%, #090b0b 100%); }
+      .site-card-media.logo-media { background: radial-gradient(ellipse at 50% 48%, #78643a36 0, transparent 60%), #0d0f0e; }
+      .site-card-media.production-mark { background: radial-gradient(ellipse at 50% 50%, #c7ad7520 0, transparent 65%), #0b0c0c; }
+      .site-card-body { padding: 28px 30px 30px; }
+      .site-card-meta { color: #a9a28d; }
+      .site-pill { border-color: #4b4433; color: #d0c5a5; }
+      .site-card h3 { color: #f0eee6; font-weight: 650; }
+      .site-card p { color: #aaa99f; }
+      .site-visit {
+        border-color: #e4d3a5;
+        border-radius: 13px;
+        background: linear-gradient(115deg, #f1e5c4, #c7ac72 76%, #a88d58);
+        color: #19170f;
+        box-shadow: inset 0 1px 0 #fff9e8, 0 12px 30px #a88d582c;
+      }
+      .site-visit::after { color: #282316; }
+      .site-visit:hover { border-color: #fff2d1; background: linear-gradient(115deg, #fff2d1, #dcc58c); box-shadow: inset 0 1px 0 #fff, 0 16px 34px #b1975744; }
+      .site-placeholder { border-color: #554c37; background: linear-gradient(145deg, #141512, #0b0d0c 78%); }
+      .placeholder-visual { background: radial-gradient(ellipse at center, #aa915329 0, transparent 55%); }
+      .placeholder-state { color: #b6aa89; }
+      .vision-grid { gap: 20px; }
+      .vision-card { border-color: #39372d; border-radius: 20px; background: linear-gradient(145deg, #141613, #0b0d0c); transition: transform .2s, border-color .2s, box-shadow .2s; }
+      .vision-card:hover { transform: translateY(-3px); border-color: #8a764c; box-shadow: 0 18px 38px #0005; }
+      .vision-card span { color: #d9c28d; }
+      .vision-card p { color: #aaa99f; }
+      .production-panel {
+        margin-top: 68px;
+        border-color: #4c4431;
+        border-radius: 32px;
+        background:
+          radial-gradient(ellipse at 88% 16%, #89703d38 0, transparent 38%),
+          linear-gradient(145deg, #171815, #0b0d0c 75%);
+        box-shadow: inset 0 1px 0 #ffffff0b, 0 28px 80px #0004;
+      }
+      .production-panel p:not(.eyebrow) { color: #b1afa4; }
+      .production-badge { border-color: #6b5d3d; background: #0b0d0c; color: #ddc88f; }
+      .games-hero {
+        min-height: 320px;
+        border-color: #514630;
+        border-radius: 32px;
+        background: radial-gradient(ellipse at 85% 14%, #8d74413b 0, transparent 40%), linear-gradient(145deg, #171916, #0a0c0c 76%);
+        box-shadow: inset 0 1px 0 #ffffff0a, 0 28px 80px #0005;
+      }
+      .games-hero h1 { font-weight: 580; letter-spacing: -.08em; }
+      .games-hero-copy { color: #b8b5a9; }
+      .games-status-nav a { border-color: #494333; background: #0d0f0edb; }
+      .games-status-nav a:hover { border-color: #d1bc88; background: #191a15; }
+      .games-status-nav span { color: #b4a779; }
+      .games-status-section { border-color: #37352c; border-radius: 26px; background: linear-gradient(145deg, #111412, #090b0b 78%); }
+      .games-status-section.completed-games { background: linear-gradient(145deg, #141512, #090b0b 78%); }
+      .games-status-count { border-color: #514831; color: #d2c49c; }
+      .studio-card { border-color: #39372e; border-radius: 20px; background: radial-gradient(ellipse at 90% 0, #8b744125 0, transparent 44%), #0d100f; }
+      .studio-card.games-studio-card { background: radial-gradient(ellipse at 90% 0, #40806c24 0, transparent 44%), #0d100f; }
+      .studio-card.shark-studio-card { background: radial-gradient(ellipse at 90% 0, #7463422b 0, transparent 44%), #0d100f; }
+      .studio-card:hover { border-color: #89774f; box-shadow: 0 18px 42px #0005; }
+      .studio-logo-frame { border-color: #4a4435; background: #090b0a; }
+      .studio-kicker { color: #b5a779; }
+      .studio-game-count { color: #b6c8b7; }
+      .game-card { border-color: #393c32; border-radius: 19px; background: linear-gradient(155deg, #171a17, #0b0d0d 75%); }
+      .game-card:hover, .game-card[open] { border-color: #aa925b; box-shadow: 0 20px 48px #0006; }
+      .game-status { border-color: #a58d595c; background: #12130fdf; color: #ead7a6; }
+      .game-card-kicker { color: #b5a779; }
+      .game-card-teaser { color: #aaa99f; }
+      .game-card-cta { border-top-color: #ffffff19; color: #dfcc98; }
+      .game-card-icon { border-color: #88744b; color: #e2cd95; }
+      .game-card[open] .game-card-icon { background: #292316; }
+      .game-detail { border-top-color: #403b2d; }
+      .game-detail > p, .game-feature-list li { color: #c2bfb4; }
+      .game-feature-list li::before { background: #d0b779; }
+      .game-objective { border-color: #4b4432; background: #11130f; color: #e7d8ad; }
+      .game-platform-link { border-color: #927d4f; background: linear-gradient(140deg, #2a271b, #121412); color: #eee5ce; }
+      .game-platform-link:hover { border-color: #dfc98f; background: #242116; }
+      footer { border-top-color: #302d25; color: #a19c8d; }
+      footer a { color: #d7c89f; text-decoration-color: #766849; }
+      .intro-screen { background: radial-gradient(ellipse at 51% 42%, #4b41231c 0, #0c1010 45%, #030404 100%); }
+      .intro-screen::before { background-image: linear-gradient(#d7c18d0b 1px, transparent 1px), linear-gradient(90deg, #d7c18d0b 1px, transparent 1px); }
+      .intro-kicker { color: #d6c18e; }
+      .intro-word:nth-child(3) { color: #dfc887; }
+      .intro-control { border-color: #64563b; background: #11130fe8; }
+      .intro-control:hover { border-color: #e0c98e; background: #1d1b14; }
+      .intro-progress span { background: linear-gradient(90deg, #b7985e, #e6d29b, #82b8a8); box-shadow: 0 0 18px #d7c18d55; }
+      .pointer-light { background: radial-gradient(circle, #c4a96427 0, #2d9e8d18 34%, #24749a0c 55%, transparent 72%); }
+
+      @media (max-width: 980px) {
+        .hero { min-height: 0; grid-template-columns: 1fr; padding: 52px; }
+        .hero-art { justify-self: center; width: min(100%, 440px); }
+        .section-top { gap: 28px; margin-bottom: 40px; }
+      }
+      @media (max-width: 820px) {
+        .sidebar { border-bottom-color: #302d25; background: #070808f5; }
+        .brand img { width: 120px; }
+        .main { padding-top: 20px; }
+        .hero { margin-top: 0; padding: 42px; }
+        .section { margin-top: 38px; padding: clamp(30px, 5vw, 54px); }
+        .production-panel { margin-top: 38px; }
+      }
+      @media (max-width: 560px) {
+        .topline { margin-bottom: 14px; padding-bottom: 11px; }
+        .hero { padding: 30px 24px 28px; border-radius: 25px; }
+        .hero::before { inset: 8px; border-radius: 18px; }
+        .hero h1 { font-size: clamp(3rem, 13vw, 4.5rem); }
+        .hero-copy > p:not(.eyebrow) { font-size: 15px; }
+        .hero-art { width: 100%; padding: 12px; border-radius: 20px; }
+        .hero-caption { font-size: 9px; }
+        .section { margin-top: 27px; padding: 29px 21px; border-radius: 25px; }
+        .section-top { margin-bottom: 31px; }
+        .group-story { padding: 21px; border-radius: 19px; }
+        .universe-card { min-height: 260px; padding: 23px; border-radius: 20px; }
+        .universe-logo { width: 70px; height: 70px; }
+        .site-card { border-radius: 20px; }
+        .site-card-body { padding: 21px; }
+        .site-visit { min-height: 49px; }
+        .games-hero { padding: 28px 22px; border-radius: 25px; }
+        .games-status-section { border-radius: 22px; }
+        .production-panel { margin-top: 27px; padding: 29px 22px; border-radius: 25px; }
+      }
+</style>
   </head>
   <body>
     <section class="intro-screen" id="intro-screen" aria-label="Introduction REDSANT GROUP" hidden>
@@ -443,7 +748,7 @@
           <button class="page-tab" type="button" data-main-page="games" aria-pressed="false">Jeux</button>
         </div>
         <div class="desktop-client" id="desktop-client" hidden>
-          <span class="desktop-version" id="desktop-version">Application REDSANT GROUP · V1.2.5</span>
+          <span class="desktop-version" id="desktop-version">Application REDSANT GROUP · V1.3.0</span>
           <span class="desktop-update-status" id="desktop-update-status" role="status" aria-live="polite"></span>
           <button class="desktop-update-button" id="desktop-update-button" type="button">Vérifier les mises à jour</button>
           <button class="desktop-update-button" id="desktop-install-update" type="button" hidden>Redémarrer pour installer</button>
@@ -551,7 +856,7 @@
         </section>
       </section>
 
-      <div class="topline"><span>REDSANT GROUP · STUDIO</span><span class="topline-right"><i class="topline-mark"></i>DES UNIVERS EN MOUVEMENT <span class="version-label">V1.2.5</span></span></div>
+      <div class="topline"><span>REDSANT GROUP · STUDIO</span><span class="topline-right"><i class="topline-mark"></i>DES UNIVERS EN MOUVEMENT <span class="version-label">V1.3.0</span></span></div>
 
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy" data-reveal>
@@ -689,7 +994,7 @@
       </section>
 
       <footer>
-        <span>© 2026 REDSANT GROUP · V1.2.5 · Tous droits réservés</span>
+        <span>© 2026 REDSANT GROUP · V1.3.0 · Tous droits réservés</span>
         <a href="#accueil">Retour en haut</a>
       </footer>
     </main>
