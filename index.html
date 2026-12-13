@@ -161,7 +161,7 @@
       .site-card-media.logo-media img { width: 156px; height: 156px; max-width: 72%; max-height: 82%; object-fit: contain; }
       .site-card-media.logo-media img.sheam-logo, .site-card-media.logo-media img.sharkgpt-logo { border-radius: 50%; }
       .site-card-media.production-mark { background: radial-gradient(ellipse at 50% 50%, #a7c7d718 0, transparent 65%), #0b0c0d; }
-      .site-card-media.production-mark img { width: 132px; height: 132px; padding: 8px; border-radius: 14px; background: #f5f5f2; }
+      .site-card-media.production-mark img { filter: invert(1); mix-blend-mode: screen; }
       .site-card-body { display: flex; flex: 1; flex-direction: column; padding: 25px 27px 27px; }
       .site-card-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #8e989c; font: 12px/1.5 var(--mono); letter-spacing: .11em; text-transform: uppercase; }
       .site-pill { padding: 4px 8px; border: 1px solid #343a3d; border-radius: 999px; color: #aab3b7; font: 12px/1.4 var(--sans); letter-spacing: 0; text-transform: none; }
@@ -266,7 +266,6 @@
         .card-top { min-height: 70px; }
         .universe-logo { width: 68px; height: 68px; border-radius: 15px; }
         .universe-card h3 { margin-top: 19px; }
-        .site-card-media.production-mark img { width: 120px; height: 120px; }
         .site-card-media.logo-media img { width: 140px; height: 140px; }
         .site-visit { align-self: stretch; }
         .site-card-body { padding: 20px; }
@@ -410,18 +409,18 @@
       <section class="section" id="sites" aria-labelledby="sites-title">
         <div class="section-top" data-reveal>
           <div><p class="eyebrow">Accès direct · Sites &amp; partenaires</p><h2 id="sites-title">Tous les univers, au même endroit.</h2></div>
-          <p class="section-lead">Retrouve REDSANT PRODUCTION, SHEAM et SHARKGPT. Un emplacement est prévu pour REDSANT GAMES.</p>
+          <p class="section-lead">Retrouve SHARKGPT, SHEAM et REDSANT PRODUCTION. Un emplacement est prévu pour REDSANT GAMES.</p>
         </div>
         <div class="sites-grid">
           <article class="site-card" data-reveal>
-            <a class="site-card-media logo-media production-mark" href="https://redsant-productions.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site REDSANT PRODUCTION">
-              <img src="assets/redsant-productions-mark.webp" alt="Logo RedSant Productions" loading="lazy" decoding="async">
+            <a class="site-card-media logo-media" href="https://redkillyty.github.io/SharkGPT/index.html" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site SharkGPT">
+              <img class="partner-logo sharkgpt-logo" src="assets/sharkgpt-logo.png" alt="Logo SharkGPT" loading="lazy" decoding="async">
             </a>
             <div class="site-card-body">
-              <div class="site-card-meta"><span>Studio audiovisuel</span><span class="site-pill">Production</span></div>
-              <h3>REDSANT PRODUCTION</h3>
-              <p>Séries, films, musiques, logiciels et jeux du studio.</p>
-              <a class="site-visit" href="https://redsant-productions.netlify.app/" target="_blank" rel="noopener noreferrer">Visiter le site</a>
+              <div class="site-card-meta"><span>Assistant de création</span><span class="site-pill">IA locale</span></div>
+              <h3>SHARKGPT</h3>
+              <p>Un atelier pour imaginer, coder et développer tes projets.</p>
+              <a class="site-visit" href="https://redkillyty.github.io/SharkGPT/index.html" target="_blank" rel="noopener noreferrer">Visiter SharkGPT</a>
             </div>
           </article>
           <article class="site-card" data-reveal>
@@ -436,14 +435,14 @@
             </div>
           </article>
           <article class="site-card" data-reveal>
-            <a class="site-card-media logo-media" href="https://redkillyty.github.io/SharkGPT/index.html" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site SharkGPT">
-              <img class="partner-logo sharkgpt-logo" src="assets/sharkgpt-logo.png" alt="Logo SharkGPT" loading="lazy" decoding="async">
+            <a class="site-card-media logo-media production-mark" href="https://redsant-productions.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site REDSANT PRODUCTION">
+              <img src="assets/redsant-productions-mark.webp" alt="Logo RedSant Productions" loading="lazy" decoding="async">
             </a>
             <div class="site-card-body">
-              <div class="site-card-meta"><span>Assistant de création</span><span class="site-pill">IA locale</span></div>
-              <h3>SHARKGPT</h3>
-              <p>Un atelier pour imaginer, coder et développer tes projets.</p>
-              <a class="site-visit" href="https://redkillyty.github.io/SharkGPT/index.html" target="_blank" rel="noopener noreferrer">Visiter SharkGPT</a>
+              <div class="site-card-meta"><span>Studio audiovisuel</span><span class="site-pill">Production</span></div>
+              <h3>REDSANT PRODUCTION</h3>
+              <p>Séries, films, musiques, logiciels et jeux du studio.</p>
+              <a class="site-visit" href="https://redsant-productions.netlify.app/" target="_blank" rel="noopener noreferrer">Visiter le site</a>
             </div>
           </article>
           <article class="site-card site-placeholder" id="games-site" data-reveal>
