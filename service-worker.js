@@ -1,4 +1,4 @@
-const CACHE_NAME = 'redsant-group-app-v1.1-rev12';
+const CACHE_NAME = 'redsant-group-app-v1.2-rev14';
 const APP_FILES = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const APP_FILES = [
   './assets/redsant-group-noir.png',
   './assets/redsant-productions-mark.webp',
   './assets/redsant-games-logo.webp',
+  './assets/shark-studio-logo.svg',
   './assets/sheam-logo.png',
   './assets/sharkgpt-logo.png'
 ];
@@ -63,4 +64,3 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-
