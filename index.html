@@ -119,14 +119,46 @@
       .studio-card:hover { transform: translateY(-3px); border-color: #4a7581; box-shadow: 0 14px 34px #0004; }
       .studio-card.games-studio-card { background: radial-gradient(ellipse at 90% 0, #18a4861a 0, transparent 44%), #0c1418; }
       .studio-card.shark-studio-card { background: radial-gradient(ellipse at 90% 0, #36548b30 0, transparent 44%), #0c1418; }
+      .completed-games .studio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .studio-card.shark-studio-card.has-games { grid-column: 1 / -1; display: block; min-height: 0; padding: 23px; }
+      .shark-studio-card.has-games .studio-card-brand { margin-bottom: 20px; }
       .studio-card-brand { display: flex; min-height: 88px; align-items: center; gap: 15px; }
       .studio-logo-frame { display: grid; width: 108px; height: 82px; flex: 0 0 auto; place-items: center; overflow: hidden; border: 1px solid #283c43; border-radius: 13px; background: #080e11; }
       .studio-logo-frame img { display: block; max-width: 90%; max-height: 72px; object-fit: contain; filter: invert(1); mix-blend-mode: screen; }
       .studio-kicker { margin: 0 0 4px; color: #8da7ae; font: 10px/1.3 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
       .studio-card h3 { margin: 0; font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 650; letter-spacing: -.035em; }
+      .studio-game-count { display: inline-flex; margin-top: 7px; color: #9dcbd4; font: 10px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
       .studio-empty { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; margin-top: 15px; padding-top: 13px; border-top: 1px solid #ffffff12; }
       .studio-empty span { color: #d3e2e5; font-size: 13px; font-weight: 650; }
       .studio-empty p { margin: 3px 0 0; color: #849399; font-size: 12px; line-height: 1.55; }
+      .game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+      .game-card { min-width: 0; overflow: hidden; border: 1px solid #304650; border-radius: 16px; background: linear-gradient(155deg, #121f25, #0a1115 72%); box-shadow: 0 14px 36px #0002; transition: transform .22s, border-color .22s, box-shadow .22s; }
+      .game-card:hover, .game-card[open] { transform: translateY(-2px); border-color: #5da6b6; box-shadow: 0 18px 42px #0004; }
+      .game-card-summary { display: block; cursor: pointer; list-style: none; }
+      .game-card-summary::-webkit-details-marker { display: none; }
+      .game-cover-wrap { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; background: #070b0e; }
+      .game-cover { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+      .game-card:hover .game-cover, .game-card[open] .game-cover { transform: scale(1.035); }
+      .game-status { position: absolute; top: 11px; left: 11px; padding: 6px 9px; border: 1px solid #b5e3dd62; border-radius: 999px; background: #06120edb; color: #c8f5e9; font: 10px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; backdrop-filter: blur(8px); }
+      .game-card-copy { display: grid; padding: 17px 18px 16px; }
+      .game-card-kicker { color: #8baab2; font: 10px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+      .game-card-title { margin-top: 5px; color: #f0f6f7; font-size: clamp(1.15rem, 1.7vw, 1.45rem); font-weight: 700; letter-spacing: -.045em; }
+      .game-card-teaser { min-height: 48px; margin-top: 7px; color: #9cacb1; font-size: 13px; line-height: 1.6; }
+      .game-card-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; padding-top: 12px; border-top: 1px solid #ffffff14; color: #cdebf0; font-size: 13px; font-weight: 650; }
+      .game-card-icon { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid #41636c; border-radius: 50%; color: #b7edf4; font-size: 18px; font-weight: 400; transition: transform .2s, background .2s; }
+      .game-card[open] .game-card-icon { transform: rotate(45deg); background: #18323a; }
+      .game-detail { padding: 17px 18px 19px; border-top: 1px solid #304650; animation: detail-in .22s ease both; }
+      .game-detail > p { margin: 0; color: #b2c2c7; font-size: 13px; line-height: 1.75; }
+      .game-detail-gallery { margin: 15px 0; }
+      .game-detail-gallery figure { margin: 0; }
+      .game-detail-gallery img { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #344d55; border-radius: 11px; object-fit: cover; }
+      .game-detail-gallery figcaption { margin-top: 6px; color: #879a9f; font: 10px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+      .game-feature-list { display: grid; gap: 7px; margin: 13px 0 0; padding: 0; list-style: none; }
+      .game-feature-list li { position: relative; padding-left: 15px; color: #aab9bd; font-size: 12px; line-height: 1.55; }
+      .game-feature-list li::before { position: absolute; top: .65em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: #70c4d2; content: ""; }
+      .game-objective { margin: 15px 0 0; padding: 10px 12px; border: 1px solid #344b52; border-radius: 10px; background: #0a1519; color: #d9e9eb; font-size: 12px; font-weight: 650; }
+      .game-platform-link { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; margin-top: 12px; padding: 0 13px; border: 1px solid #506e77; border-radius: 10px; background: linear-gradient(140deg, #1d353e, #111b20); color: #e6f4f6; font-size: 12px; font-weight: 650; transition: transform .2s, border-color .2s, background .2s; }
+      .game-platform-link:hover { transform: translateY(-1px); border-color: #91d6e2; background: #1a3037; }
       .topline { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #829197; font: 11px/1.5 var(--mono); letter-spacing: .17em; }
       .topline-right { display: flex; align-items: center; gap: 10px; color: #b1c1c6; letter-spacing: .08em; }
       .topline-mark { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
@@ -246,6 +278,7 @@
       [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
       @media (max-width: 1280px) {
         .studio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .games-hero { align-items: flex-start; flex-direction: column; gap: 22px; }
         .group-univers-section > .section-top { display: block; }
         .group-univers-section > .section-top .section-lead { max-width: 620px; margin-top: 14px; }
@@ -281,6 +314,7 @@
         .games-status-nav a { flex: 1; min-width: 0; }
         .games-status-section { margin-top: 20px; padding: 22px 18px; }
         .studio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
       @media (max-width: 560px) {
         .intro-screen { padding: 22px 18px 98px; }
@@ -300,6 +334,8 @@
         .page-tab { flex: 1; min-width: 0; }
         .games-status-head { align-items: flex-start; }
         .studio-grid { grid-template-columns: 1fr; }
+        .completed-games .studio-grid { grid-template-columns: 1fr; }
+        .game-grid { grid-template-columns: 1fr; }
         .topline { align-items: flex-start; flex-wrap: wrap; gap: 6px; font-size: 11px; letter-spacing: .08em; }
         .topline-right { font-size: 11px; }
         .hero { min-height: 0; margin-top: 17px; padding: 27px 22px 30px; }
@@ -405,7 +441,7 @@
           <button class="page-tab" type="button" data-main-page="games" aria-pressed="false">Jeux</button>
         </div>
         <div class="desktop-client" id="desktop-client" hidden>
-          <span class="desktop-version" id="desktop-version">Application REDSANT GROUP · V1.2</span>
+          <span class="desktop-version" id="desktop-version">Application REDSANT GROUP · V1.2.1</span>
           <span class="desktop-update-status" id="desktop-update-status" role="status" aria-live="polite"></span>
           <button class="desktop-update-button" id="desktop-update-button" type="button">Vérifier les mises à jour</button>
           <button class="desktop-update-button" id="desktop-install-update" type="button" hidden>Redémarrer pour installer</button>
@@ -421,14 +457,14 @@
           </div>
           <nav class="games-status-nav" aria-label="Statut des jeux">
             <a href="#games-in-progress">En cours <span>03 studios</span></a>
-            <a href="#games-completed">Terminés <span>03 studios</span></a>
+            <a href="#games-completed">Terminés <span>03 jeux</span></a>
           </nav>
         </header>
 
         <section class="games-status-section" id="games-in-progress" aria-labelledby="games-in-progress-title">
           <div class="games-status-head">
             <div><p class="eyebrow">Développement · 01</p><h2 id="games-in-progress-title">En cours</h2><p>Les projets actuellement en création, classés selon leur studio.</p></div>
-            <span class="games-status-count">0 jeu</span>
+            <span class="games-status-count">0 jeu · 3 studios</span>
           </div>
           <div class="studio-grid">
             <article class="studio-card">
@@ -448,8 +484,8 @@
 
         <section class="games-status-section completed-games" id="games-completed" aria-labelledby="games-completed-title">
           <div class="games-status-head">
-            <div><p class="eyebrow">Catalogue · 02</p><h2 id="games-completed-title">Terminés</h2><p>Les jeux achevés, conservés dans le catalogue de leur studio.</p></div>
-            <span class="games-status-count">0 jeu</span>
+            <div><p class="eyebrow">Catalogue · 02</p><h2 id="games-completed-title">Terminés</h2><p>Les jeux déjà sortis, regroupés par studio.</p></div>
+            <span class="games-status-count">3 jeux · 1 studio</span>
           </div>
           <div class="studio-grid">
             <article class="studio-card">
@@ -460,15 +496,60 @@
               <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/redsant-games-logo.webp" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio</p><h3>RedSant Games</h3></div></div>
               <div class="studio-empty"><span>Aucun jeu ajouté</span><p>Les jeux terminés et leurs images apparaîtront ici.</p></div>
             </article>
-            <article class="studio-card shark-studio-card">
-              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/shark-studio-logo.svg" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio</p><h3>Shark Studio</h3></div></div>
-              <div class="studio-empty"><span>Aucun jeu ajouté</span><p>Les jeux terminés et leurs images apparaîtront ici.</p></div>
+            <article class="studio-card shark-studio-card has-games">
+              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/shark-studio-logo.svg" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio · 03 jeux sortis</p><h3>Shark Studio</h3><span class="studio-game-count">Catalogue disponible sur Sheam</span></div></div>
+              <div class="game-grid" aria-label="Jeux terminés de Shark Studio">
+                <details class="game-card">
+                  <summary class="game-card-summary">
+                    <span class="game-cover-wrap"><img class="game-cover" src="assets/asphalt-fury-cover.svg" alt="Couverture d’Asphalt Fury" loading="lazy" decoding="async"><span class="game-status">Sorti sur Sheam</span></span>
+                    <span class="game-card-copy"><span class="game-card-kicker">Action · Monde ouvert</span><span class="game-card-title">Asphalt Fury</span><span class="game-card-teaser">Une ville entière à parcourir, des missions au téléphone et la police à semer.</span><span class="game-card-cta"><span>Voir la fiche du jeu</span><span class="game-card-icon" aria-hidden="true">+</span></span></span>
+                  </summary>
+                  <div class="game-detail">
+                    <p>Asphalt Fury est un jeu d’action en monde ouvert vu de dessus, dans l’esprit des premiers jeux de crime urbain des années 90. Toute une ville t’attend : vole n’importe quelle voiture, dérape au frein à main dans les carrefours, sème la police et grimpe dans la hiérarchie du crime.</p>
+                    <p style="margin-top:10px">Réponds aux cabines téléphoniques qui sonnent pour décrocher des missions : livraisons urgentes, vols de voitures de luxe, contrats, courses contre la montre ou destruction d’un fourgon blindé. Chaque mission réussie augmente ton multiplicateur de points.</p>
+                    <div class="game-detail-gallery"><figure><img src="assets/asphalt-fury-gameplay.svg" alt="Capture de gameplay d’Asphalt Fury, vue de dessus sur un carrefour de la ville" loading="lazy" decoding="async"><figcaption>Capture de gameplay</figcaption></figure></div>
+                    <ul class="game-feature-list"><li>Physique de conduite arcade avec dérapages, dégâts, incendies et explosions</li><li>7 véhicules : berline, sportive, fourgon, taxi, bus, police et fourgon blindé</li><li>Poings, pistolet, mitraillette et lance-roquettes</li><li>Recherche jusqu’à 4 étoiles, barrages de police et arrestations</li><li>Garage de peinture pour effacer ta trace</li><li>Circulation, piétons, sirènes et explosions</li></ul>
+                    <p class="game-objective">Objectif : 250 000 $. La ville est à toi.</p>
+                    <a class="game-platform-link" href="https://sheam-8d0b0.web.app/" target="_blank" rel="noopener noreferrer">Ouvrir Sheam</a>
+                  </div>
+                </details>
+
+                <details class="game-card">
+                  <summary class="game-card-summary">
+                    <span class="game-cover-wrap"><img class="game-cover" src="assets/asphalt-fury-3d-cover.svg" alt="Couverture d’Asphalt Fury 3D" loading="lazy" decoding="async"><span class="game-status">Sorti sur Sheam</span></span>
+                    <span class="game-card-copy"><span class="game-card-kicker">Action · 3D</span><span class="game-card-title">Asphalt Fury 3D</span><span class="game-card-teaser">La ville passe en 3D : poursuites, missions et conduite à la troisième personne.</span><span class="game-card-cta"><span>Voir la fiche du jeu</span><span class="game-card-icon" aria-hidden="true">+</span></span></span>
+                  </summary>
+                  <div class="game-detail">
+                    <p>Asphalt Fury 3D est un jeu d’action en monde ouvert en 3D, avec caméra à la troisième personne derrière ta voiture ou ton personnage. Toute une ville en 3D t’attend : vole n’importe quelle voiture, dérape au frein à main dans les carrefours, sème la police et grimpe dans la hiérarchie du crime.</p>
+                    <p style="margin-top:10px">Réponds aux cabines téléphoniques qui sonnent pour décrocher des missions : livraisons urgentes, vols de voitures de luxe, contrats, courses contre la montre ou destruction d’un fourgon blindé. Chaque mission réussie augmente ton multiplicateur de points.</p>
+                    <div class="game-detail-gallery"><figure><img src="assets/asphalt-fury-3d-gameplay.svg" alt="Capture de gameplay d’Asphalt Fury 3D, voiture rouge poursuivie par la police" loading="lazy" decoding="async"><figcaption>Capture de gameplay</figcaption></figure></div>
+                    <ul class="game-feature-list"><li>Physique de conduite arcade avec dérapages, dégâts, incendies et explosions</li><li>7 véhicules : berline, sportive, fourgon, taxi, bus, police et fourgon blindé</li><li>Poings, pistolet, mitraillette et lance-roquettes</li><li>Recherche jusqu’à 4 étoiles, barrages de police et arrestations</li><li>Garage de peinture pour effacer ta trace</li><li>Ville en 3D : immeubles, parcs, parkings et eau</li><li>Radar circulaire, circulation, piétons, sirènes et explosions</li></ul>
+                    <p class="game-objective">Objectif : 250 000 $. La ville est à toi.</p>
+                    <a class="game-platform-link" href="https://sheam-8d0b0.web.app/" target="_blank" rel="noopener noreferrer">Ouvrir Sheam</a>
+                  </div>
+                </details>
+
+                <details class="game-card">
+                  <summary class="game-card-summary">
+                    <span class="game-cover-wrap"><img class="game-cover" src="assets/asphalt-fury-iii-cover.svg" alt="Couverture d’Asphalt Fury III" loading="lazy" decoding="async"><span class="game-status">Sorti sur Sheam</span></span>
+                    <span class="game-card-copy"><span class="game-card-kicker">Action · Nuit et jour</span><span class="game-card-title">Asphalt Fury III</span><span class="game-card-teaser">Le nouvel épisode : visée à la souris, cycle jour/nuit et poursuites spectaculaires.</span><span class="game-card-cta"><span>Voir la fiche du jeu</span><span class="game-card-icon" aria-hidden="true">+</span></span></span>
+                  </summary>
+                  <div class="game-detail">
+                    <p>Asphalt Fury III est le nouvel épisode de la série : un jeu d’action en monde ouvert en 3D, avec caméra et visée à la souris, cycle jour/nuit et poursuites spectaculaires. Toute une ville en 3D t’attend : vole n’importe quelle voiture, dérape au frein à main dans les carrefours, sème la police et grimpe dans la hiérarchie du crime.</p>
+                    <p style="margin-top:10px">Réponds aux cabines téléphoniques qui sonnent pour décrocher des missions : livraisons urgentes, vols de voitures de luxe, contrats, courses contre la montre ou destruction d’un fourgon blindé. Chaque mission réussie augmente ton multiplicateur de points.</p>
+                    <div class="game-detail-gallery"><figure><img src="assets/asphalt-fury-iii-gameplay.svg" alt="Capture de gameplay nocturne d’Asphalt Fury III avec l’hélicoptère de police" loading="lazy" decoding="async"><figcaption>Capture de gameplay · poursuite nocturne</figcaption></figure></div>
+                    <ul class="game-feature-list"><li>Physique de conduite arcade avec dérapages, dégâts, incendies et explosions</li><li>7 véhicules : berline, sportive, fourgon, taxi, bus, police et fourgon blindé</li><li>Poings, pistolet, mitraillette et lance-roquettes</li><li>Recherche jusqu’à 4 étoiles, barrages de police et arrestations</li><li>Garage de peinture pour effacer ta trace</li><li>Cycle jour/nuit : coucher de soleil, lampadaires, phares, fenêtres allumées et ciel étoilé</li><li>Voitures détaillées : roues qui tournent, carrosserie qui penche et nitro</li><li>Hélicoptère de police à 3 étoiles, avec projecteur la nuit</li><li>20 colis cachés à trouver</li><li>Caméra libre et visée à la souris, compteur de vitesse et radar</li></ul>
+                    <p class="game-objective">Objectif : 250 000 $. La ville est à toi.</p>
+                    <a class="game-platform-link" href="https://sheam-8d0b0.web.app/" target="_blank" rel="noopener noreferrer">Ouvrir Sheam</a>
+                  </div>
+                </details>
+              </div>
             </article>
           </div>
         </section>
       </section>
 
-      <div class="topline"><span>REDSANT GROUP · STUDIO</span><span class="topline-right"><i class="topline-mark"></i>DES UNIVERS EN MOUVEMENT <span class="version-label">V1.2</span></span></div>
+      <div class="topline"><span>REDSANT GROUP · STUDIO</span><span class="topline-right"><i class="topline-mark"></i>DES UNIVERS EN MOUVEMENT <span class="version-label">V1.2.1</span></span></div>
 
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy" data-reveal>
@@ -606,7 +687,7 @@
       </section>
 
       <footer>
-        <span>© 2026 REDSANT GROUP · V1.2 · Tous droits réservés</span>
+        <span>© 2026 REDSANT GROUP · V1.2.1 · Tous droits réservés</span>
         <a href="#accueil">Retour en haut</a>
       </footer>
     </main>
