@@ -1,0 +1,48 @@
+name: REDSANT GROUP — application Windows
+
+on:
+  create:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-windows:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'create' && github.event.ref_type == 'branch' && startsWith(github.ref, 'refs/heads/app-v'))
+    runs-on: windows-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v7
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Installer pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 11.25.0
+
+      - name: Préparer les pages incluses dans l’application
+        shell: pwsh
+        run: |
+          $destination = Join-Path $PWD 'desktop\dist'
+          New-Item -ItemType Directory -Force -Path (Join-Path $destination 'assets') | Out-Null
+          Copy-Item -LiteralPath 'index.html','offline.html','service-worker.js','site.webmanifest' -Destination $destination -Force
+          Copy-Item -Path 'assets\*' -Destination (Join-Path $destination 'assets') -Recurse -Force
+
+      - name: Installer les dépendances
+        working-directory: desktop
+        run: pnpm install --frozen-lockfile
+
+      - name: Construire l’installateur et publier la mise à jour
+        working-directory: desktop
+        run: pnpm run build:publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
