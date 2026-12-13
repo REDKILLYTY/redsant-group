@@ -34,6 +34,38 @@
       .pointer-light { position: fixed; top: 0; left: 0; z-index: 6; visibility: hidden; opacity: 0; pointer-events: none; }
       .pointer-light { width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, #40c4e82e 0, #2997bb20 30%, #24749a10 51%, transparent 72%); filter: blur(7px); mix-blend-mode: screen; transform: translate3d(-50%, -50%, 0); }
       body.pointer-effects-active .pointer-light { visibility: visible; opacity: 1; }
+      body.intro-playing { overflow: hidden; }
+      .intro-screen[hidden] { display: none; }
+      .intro-screen { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; overflow: hidden; padding: 28px; color: #eef7fa; background: radial-gradient(ellipse at 50% 43%, #0d2530 0, #071116 48%, #030506 100%); opacity: 1; transition: opacity .55s ease; }
+      .intro-screen.is-exiting { opacity: 0; pointer-events: none; }
+      .intro-screen::before { position: absolute; inset: -20%; background-image: linear-gradient(#70d5e80b 1px, transparent 1px), linear-gradient(90deg, #70d5e80b 1px, transparent 1px); background-size: 46px 46px; mask-image: radial-gradient(ellipse at center, #000 10%, transparent 72%); content: ""; animation: intro-grid-drift 18.3s linear both; }
+      .intro-orbit { position: absolute; width: min(76vw, 760px); aspect-ratio: 1; border: 1px solid #45c9df22; border-radius: 50%; box-shadow: 0 0 0 42px #16425012, 0 0 0 84px #1642500c, inset 0 0 90px #1486a30c; animation: intro-orbit-breathe 4s ease-in-out infinite; }
+      .intro-orbit::before, .intro-orbit::after { position: absolute; inset: 13%; border: 1px solid #43c0d61b; border-radius: 50%; content: ""; }
+      .intro-orbit::after { inset: 26%; border-color: #43c0d614; }
+      .intro-glow { position: absolute; width: min(56vw, 590px); aspect-ratio: 1; border-radius: 50%; background: #15a7c31c; filter: blur(65px); animation: intro-glow-pulse 4.8s ease-in-out infinite; }
+      .intro-content { position: relative; z-index: 1; display: grid; justify-items: center; width: min(900px, 100%); text-align: center; }
+      .intro-kicker { margin: 0 0 15px; color: #9dcbd4; font: 12px/1.5 var(--mono); letter-spacing: .24em; text-transform: uppercase; opacity: 0; animation: intro-rise .65s .2s ease-out forwards; }
+      .intro-logo { display: block; width: min(670px, 78vw); max-height: 34vh; object-fit: contain; mix-blend-mode: screen; filter: drop-shadow(0 0 35px #40c4e833); opacity: 0; transform: translateY(18px) scale(.96); animation: intro-logo-arrive 18.3s cubic-bezier(.2,.7,.2,1) both; }
+      .intro-words { display: grid; gap: 0; margin: 9px 0 0; font-size: clamp(2rem, 6.4vw, 5rem); font-weight: 760; letter-spacing: -.075em; line-height: .96; }
+      .intro-word { display: block; opacity: 0; transform: translateY(16px); animation: intro-rise .72s cubic-bezier(.2,.7,.2,1) both; }
+      .intro-word:nth-child(1) { animation-delay: 2.7s; }
+      .intro-word:nth-child(2) { animation-delay: 6s; }
+      .intro-word:nth-child(3) { color: #58d5e5; animation-delay: 9.3s; }
+      .intro-baseline { margin: 19px 0 0; color: #9aaeb4; font: 11px/1.6 var(--mono); letter-spacing: .22em; text-transform: uppercase; opacity: 0; animation: intro-rise .65s 12.5s ease-out forwards; }
+      .intro-controls { position: absolute; z-index: 2; right: 28px; bottom: 25px; left: 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .intro-duration { color: #718991; font: 11px/1.4 var(--mono); letter-spacing: .15em; }
+      .intro-control-group { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+      .intro-control { min-height: 42px; padding: 10px 16px; border: 1px solid #52717b; border-radius: 999px; background: #0c171cdd; color: #e6f4f7; font-size: 13px; font-weight: 600; transition: border-color .2s, background .2s, transform .2s; }
+      .intro-control:hover { transform: translateY(-2px); border-color: #58d5e5; background: #12252c; }
+      .intro-control:focus-visible { outline: 2px solid #58d5e5; outline-offset: 3px; }
+      .intro-progress { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; height: 3px; background: #ffffff10; }
+      .intro-progress span { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #33bfd7, #74e6d2); box-shadow: 0 0 16px #36c7dc99; transform: scaleX(0); transform-origin: left center; animation: intro-progress 18.3s linear both; }
+      @keyframes intro-rise { to { opacity: 1; transform: translateY(0); } }
+      @keyframes intro-logo-arrive { 0%, 6% { opacity: 0; filter: blur(8px) brightness(.65) drop-shadow(0 0 0 #40c4e800); } 16% { opacity: 1; filter: blur(0) brightness(1) drop-shadow(0 0 35px #40c4e833); transform: translateY(0) scale(1); } 83% { opacity: 1; transform: translateY(0) scale(1); } 94%, 100% { opacity: 0; transform: translateY(-8px) scale(1.02); } }
+      @keyframes intro-progress { to { transform: scaleX(1); } }
+      @keyframes intro-grid-drift { to { background-position: 0 46px, 46px 0; } }
+      @keyframes intro-orbit-breathe { 50% { transform: scale(1.035); opacity: .58; } }
+      @keyframes intro-glow-pulse { 50% { transform: scale(1.12); opacity: .6; } }
 
       .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 4; display: flex; width: var(--sidebar); flex-direction: column; padding: 26px 20px 20px; border-right: 1px solid #25343b; background: #070d11eb; box-shadow: 18px 0 55px #0002; backdrop-filter: blur(18px); }
       .brand { display: flex; min-height: 100px; align-items: center; padding: 0 10px 20px; border-bottom: 1px solid #24333a; }
@@ -180,6 +212,8 @@
       @media (max-width: 980px) {
         .hero { grid-template-columns: 1fr; gap: 28px; }
         .hero-art { justify-self: start; width: min(100%, 310px); }
+        .intro-orbit { width: min(92vw, 680px); }
+        .intro-logo { width: min(76vw, 580px); }
         .group-story { grid-template-columns: 1fr; gap: 22px; }
         .section-top { display: block; }
         .section-lead { margin-top: 14px; }
@@ -199,6 +233,13 @@
         .main { margin-left: 0; padding: 20px clamp(16px, 4vw, 36px) 34px; }
       }
       @media (max-width: 560px) {
+        .intro-screen { padding: 22px 18px 98px; }
+        .intro-logo { width: min(88vw, 480px); max-height: 28vh; }
+        .intro-kicker { font-size: 10px; letter-spacing: .16em; }
+        .intro-baseline { max-width: 270px; font-size: 10px; letter-spacing: .15em; }
+        .intro-controls { right: 16px; bottom: 17px; left: 16px; justify-content: center; flex-wrap: wrap; }
+        .intro-duration { width: 100%; text-align: center; }
+        .intro-control-group { justify-content: center; }
         .sidebar { gap: 10px; padding-inline: 10px; }
         .brand, .brand img { width: 96px; }
         .nav-scroll { gap: 0; }
@@ -246,6 +287,29 @@
     </style>
   </head>
   <body>
+    <section class="intro-screen" id="intro-screen" aria-label="Introduction REDSANT GROUP" hidden>
+      <div class="intro-orbit" aria-hidden="true"></div>
+      <div class="intro-glow" aria-hidden="true"></div>
+      <div class="intro-content">
+        <p class="intro-kicker">Studio des univers en mouvement</p>
+        <img class="intro-logo" src="assets/redsant-group-blanc.png" alt="Logo REDSANT GROUP">
+        <p class="intro-words" aria-label="Des idées. Des mondes. Des histoires.">
+          <span class="intro-word" aria-hidden="true">Des idées.</span>
+          <span class="intro-word" aria-hidden="true">Des mondes.</span>
+          <span class="intro-word" aria-hidden="true">Des histoires.</span>
+        </p>
+        <p class="intro-baseline">Une maison · Plusieurs horizons</p>
+      </div>
+      <div class="intro-controls">
+        <span class="intro-duration">INTRO · 00:18</span>
+        <div class="intro-control-group">
+          <button class="intro-control" id="intro-sound" type="button" aria-pressed="false">Activer le son</button>
+          <button class="intro-control" id="intro-skip" type="button">Passer l’intro</button>
+        </div>
+      </div>
+      <div class="intro-progress" aria-hidden="true"><span></span></div>
+      <audio id="intro-audio" src="assets/redsant-group-intro.mp3" preload="auto"></audio>
+    </section>
     <aside class="sidebar" aria-label="Navigation principale">
       <a class="brand" href="#accueil" aria-label="REDSANT GROUP — accueil">
         <img src="assets/redsant-group-blanc.png" alt="REDSANT GROUP">
@@ -484,6 +548,65 @@
           hint.textContent = expanded ? 'Cliquer pour en savoir plus' : 'Cliquer pour réduire';
         });
       });
+
+      const introScreen = document.querySelector('#intro-screen');
+      const introAudio = document.querySelector('#intro-audio');
+      const introSound = document.querySelector('#intro-sound');
+      const introSkip = document.querySelector('#intro-skip');
+      const introMain = document.querySelector('main');
+      const introSidebar = document.querySelector('.sidebar');
+      if (introScreen && introAudio && introSound && introSkip && !reducedMotion) {
+        introScreen.hidden = false;
+        document.body.classList.add('intro-playing');
+        if (introMain) introMain.inert = true;
+        if (introSidebar) introSidebar.inert = true;
+        let introClosing = false;
+        let introTimer = 0;
+        const finishIntro = (skipped) => {
+          if (introClosing) return;
+          introClosing = true;
+          window.clearTimeout(introTimer);
+          if (skipped) {
+            introAudio.pause();
+            introAudio.currentTime = 0;
+          }
+          document.body.classList.remove('intro-playing');
+          introScreen.classList.add('is-exiting');
+          window.setTimeout(() => {
+            introScreen.hidden = true;
+            if (introMain) introMain.inert = false;
+            if (introSidebar) introSidebar.inert = false;
+          }, 600);
+        };
+        introTimer = window.setTimeout(() => finishIntro(false), 18300);
+        introAudio.addEventListener('play', () => {
+          introSound.textContent = 'Couper le son';
+          introSound.setAttribute('aria-pressed', 'true');
+        });
+        introAudio.addEventListener('pause', () => {
+          if (!introAudio.ended) {
+            introSound.textContent = 'Activer le son';
+            introSound.setAttribute('aria-pressed', 'false');
+          }
+        });
+        introSound.addEventListener('click', async () => {
+          if (introAudio.paused) {
+            try { await introAudio.play(); } catch (error) { introSound.textContent = 'Son indisponible'; }
+          } else {
+            introAudio.pause();
+          }
+        });
+        introSkip.addEventListener('click', () => finishIntro(true));
+        introScreen.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            finishIntro(true);
+          }
+        });
+        introAudio.play().catch(() => {});
+      } else if (introScreen) {
+        introScreen.hidden = true;
+      }
 
       const nav = document.querySelector('.nav-scroll');
       const navLinks = Array.from(nav.querySelectorAll('.nav-link'));
