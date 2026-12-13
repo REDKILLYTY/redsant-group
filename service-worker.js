@@ -1,4 +1,4 @@
-const CACHE_NAME = 'redsant-group-app-v1.3.5-rev1';
+const CACHE_NAME = 'redsant-group-app-v1.3.6-rev1';
 const APP_FILES = [
   './',
   './index.html',
@@ -31,6 +31,14 @@ const APP_FILES = [
   './assets/voxelia-gameplay.jpg',
   './assets/warfront-cover.jpg',
   './assets/warfront-gameplay.jpg',
+  './assets/steam-engine-cover.jpg',
+  './assets/steam-engine-gameplay.jpg',
+  './assets/coil-clash-cover.jpg',
+  './assets/coil-clash-gameplay.jpg',
+  './assets/shark-snake-cover.jpg',
+  './assets/shark-snake-gameplay.jpg',
+  './assets/pulse-maze-cover.jpg',
+  './assets/pulse-maze-gameplay.jpg',
   './assets/sheam-logo.png',
   './assets/sharkgpt-logo.png'
 ];
