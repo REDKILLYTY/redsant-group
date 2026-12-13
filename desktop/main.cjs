@@ -2,6 +2,8 @@
 
 const path = require('node:path');
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
+
+app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 const { autoUpdater } = require('electron-updater');
 
 app.setName('REDSANT GROUP');
