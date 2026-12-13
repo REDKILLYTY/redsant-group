@@ -1,4 +1,4 @@
-const CACHE_NAME = 'redsant-group-app-v1.1-rev7';
+const CACHE_NAME = 'redsant-group-app-v1.1-rev8';
 const APP_FILES = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const APP_FILES = [
   './offline.html',
   './assets/redsant-group-app-icon-512.svg',
   './assets/redsant-group-blanc.png',
+  './assets/redsant-group-intro.mp3',
   './assets/redsant-group-noir.png',
   './assets/redsant-productions-mark.webp',
   './assets/redsant-games-logo.webp',
