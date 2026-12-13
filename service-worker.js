@@ -1,4 +1,4 @@
-const CACHE_NAME = 'redsant-group-app-v1.3.6-rev1';
+const CACHE_NAME = 'redsant-group-app-v1.3.7-rev1';
 const APP_FILES = [
   './',
   './index.html',
@@ -31,6 +31,7 @@ const APP_FILES = [
   './assets/voxelia-gameplay.jpg',
   './assets/warfront-cover.jpg',
   './assets/warfront-gameplay.jpg',
+  './assets/hexagone-rp-logo.png',
   './assets/steam-engine-cover.jpg',
   './assets/steam-engine-gameplay.jpg',
   './assets/coil-clash-cover.jpg',

@@ -784,7 +784,7 @@
         filter: blur(7px);
         opacity: 0;
         transform: translateX(-120%);
-        animation: logoScan 1.55s 6.35s cubic-bezier(.2,.7,.2,1) both;
+        animation: logoScan 1.55s 9.1s cubic-bezier(.2,.7,.2,1) both;
         pointer-events: none;
       }
       .intro-logo {
@@ -805,7 +805,7 @@
         box-shadow: none;
         opacity: 1;
         transform: none;
-        animation: logoBreath 4.2s 6.4s ease-in-out infinite;
+        animation: logoBreath 4.2s 7.1s ease-in-out infinite;
         filter: none;
         -webkit-mask-image: url("assets/redsant-group-blanc.png");
         -webkit-mask-repeat: no-repeat;
@@ -828,13 +828,14 @@
         transform-origin: center;
         will-change: opacity, transform, filter;
       }
-      .logo-piece--symbol { clip-path: inset(0 0 37.5%); }
-      .logo-piece--name { clip-path: inset(60.5% 0 10.5%); }
+.logo-piece--name { clip-path: inset(60.5% 0 10.5%); }
       .logo-piece--group { clip-path: inset(88.4% 0 0); }
-      .logo-piece--symbol { animation: symbolArrive 1.35s .35s cubic-bezier(.18,.76,.25,1) both; }
-      .logo-piece--name { animation: nameArrive 1.2s 2.05s cubic-bezier(.18,.76,.25,1) both; }
-      .logo-piece--group { animation: groupArrive 1.08s 3.5s cubic-bezier(.18,.76,.25,1) both; }
-      .intro-motto {
+      .logo-piece--symbol-top { clip-path: polygon(49.33% 1.22%, 56.98% 22.67%, 52.06% 22.67%, 49.78% 16.11%, 44.92% 31.78%, 48.60% 44.33%, 44.48% 44.33%, 39.79% 28.67%); animation: symbolTopArrive 1s .35s cubic-bezier(.18,.76,.25,1) both; }
+      .logo-piece--symbol-left { clip-path: polygon(39.06% 30.67%, 41.85% 39.44%, 38.78% 48.78%, 48.05% 48.78%, 52.18% 35.22%, 55.19% 44.44%, 50.39% 60%, 34.77% 60%, 32.20% 52.44%); animation: symbolLeftArrive 1s 1.55s cubic-bezier(.18,.76,.25,1) both; }
+      .logo-piece--symbol-right { clip-path: polygon(49.05% 24.56%, 57.87% 24.56%, 66.41% 52.22%, 63.79% 60%, 51.73% 60%, 54.41% 50.89%, 59.54% 50.89%, 54.19% 33.44%, 46.32% 33.44%); animation: symbolRightArrive 1s 2.75s cubic-bezier(.18,.76,.25,1) both; }
+      .logo-piece--name { animation: nameArrive 1.2s 4.05s cubic-bezier(.18,.76,.25,1) both; }
+      .logo-piece--group { animation: groupArrive 1.08s 5.45s cubic-bezier(.18,.76,.25,1) both; }
+            .intro-motto {
         width: max-content;
         max-width: 88vw;
         margin: 11px 0 2px;
@@ -872,7 +873,7 @@
         font: 11px/1.5 var(--mono);
         letter-spacing: .2em;
         opacity: 0;
-        animation-delay: 6.35s;
+        animation-delay: 7.1s;
       }
       .intro-loader-dot {
         width: 6px;
@@ -914,7 +915,9 @@
         font-size: 12px;
       }
       .intro-control:hover { border-color: #d7c18d; background: #171710; }
-      @keyframes symbolArrive { 0% { opacity: 0; transform: translateY(-48px) scale(.78) rotate(-7deg); filter: blur(9px) brightness(2); } 64% { opacity: 1; transform: translateY(5px) scale(1.035) rotate(1deg); filter: blur(0) brightness(1.35); } 100% { opacity: 1; transform: none; filter: none; } }
+      @keyframes symbolTopArrive { 0% { opacity: 0; transform: translateY(-68px) scale(.9); filter: blur(8px) brightness(1.8); } 72% { opacity: 1; transform: translateY(4px) scale(1.025); filter: blur(0) brightness(1.25); } 100% { opacity: 1; transform: none; filter: none; } }
+      @keyframes symbolLeftArrive { 0% { opacity: 0; transform: translateX(-82px) scale(.92); filter: blur(8px) brightness(1.8); } 72% { opacity: 1; transform: translateX(-4px) scale(1.02); filter: blur(0) brightness(1.25); } 100% { opacity: 1; transform: none; filter: none; } }
+      @keyframes symbolRightArrive { 0% { opacity: 0; transform: translateX(82px) scale(.92); filter: blur(8px) brightness(1.8); } 72% { opacity: 1; transform: translateX(4px) scale(1.02); filter: blur(0) brightness(1.25); } 100% { opacity: 1; transform: none; filter: none; } }
       @keyframes nameArrive { 0% { opacity: 0; transform: translateX(-74px) scaleX(.88); filter: blur(7px); } 72% { opacity: 1; transform: translateX(5px) scaleX(1.025); filter: blur(0); } 100% { opacity: 1; transform: translateX(0) scaleX(1); } }
       @keyframes groupArrive { 0% { opacity: 0; transform: translateY(30px) scale(.9); filter: blur(6px); } 72% { opacity: 1; transform: translateY(-3px) scale(1.025); filter: blur(0); } 100% { opacity: 1; transform: none; } }
       @keyframes mottoReveal { to { opacity: 1; clip-path: inset(0); } }
@@ -945,7 +948,15 @@
         .intro-kicker { margin-bottom: 0; }
       }
     
-      </style>
+      
+      .games-status-section#games-in-progress .studio-card.has-in-progress-game { min-height: 0; }
+      .games-status-section#games-in-progress .studio-card.has-in-progress-game .studio-card-brand { margin-bottom: 14px; }
+      .games-status-section#games-in-progress .studio-card.has-in-progress-game .game-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .hexagone-cover { padding: 16px; background: radial-gradient(ellipse at 50% 45%, #1a2830, #050708 78%); object-fit: contain; }
+      .game-cover.hexagone-cover { object-fit: contain; }
+      .studio-card.production-studio-card.has-games { grid-column: 1 / -1; display: block; min-height: 0; padding: 23px; }
+      .production-studio-card.has-games .studio-card-brand { margin-bottom: 20px; }
+</style>
   </head>
   <body>
     <section class="intro-screen" id="intro-screen" aria-label="Chargement REDSANT GROUP" hidden>
@@ -955,7 +966,9 @@
       <p class="intro-kicker">INITIALISATION · REDSANT GROUP</p>
         <div class="intro-logo-stage">
           <div class="intro-logo" role="img" aria-label="Logo REDSANT GROUP">
-            <img class="logo-piece logo-piece--symbol" src="assets/redsant-group-blanc.png" alt="" aria-hidden="true" decoding="sync" fetchpriority="high">
+            <img class="logo-piece logo-piece--symbol-top" src="assets/redsant-group-blanc.png" alt="" aria-hidden="true" decoding="sync" fetchpriority="high">
+            <img class="logo-piece logo-piece--symbol-left" src="assets/redsant-group-blanc.png" alt="" aria-hidden="true" decoding="sync" fetchpriority="high">
+            <img class="logo-piece logo-piece--symbol-right" src="assets/redsant-group-blanc.png" alt="" aria-hidden="true" decoding="sync" fetchpriority="high">
             <img class="logo-piece logo-piece--name" src="assets/redsant-group-blanc.png" alt="" aria-hidden="true" decoding="sync" fetchpriority="high">
             <img class="logo-piece logo-piece--group" src="assets/redsant-group-blanc.png" alt="" aria-hidden="true" decoding="sync" fetchpriority="high">
           </div>
@@ -1018,7 +1031,7 @@
           <button class="page-tab" type="button" data-main-page="games" aria-pressed="false">Jeux</button>
         </div>
         <div class="desktop-client" id="desktop-client" hidden>
-          <span class="desktop-version" id="desktop-version">Application REDSANT GROUP · V1.3.6</span>
+          <span class="desktop-version" id="desktop-version">Application REDSANT GROUP · V1.3.7</span>
           <span class="desktop-update-status" id="desktop-update-status" role="status" aria-live="polite"></span>
           <button class="desktop-update-button" id="desktop-update-button" type="button">Vérifier les mises à jour</button>
           <button class="desktop-update-button" id="desktop-install-update" type="button" hidden>Redémarrer pour installer</button>
@@ -1033,7 +1046,7 @@
             <p class="games-hero-copy">Retrouve les projets en cours et les jeux terminés, réunis par studio.</p>
           </div>
           <nav class="games-status-nav" aria-label="Statut des jeux">
-            <a href="#games-in-progress">En cours <span>03 studios</span></a>
+            <a href="#games-in-progress">En cours <span>02 jeux</span></a>
             <a href="#games-completed">Terminés <span>14 jeux</span></a>
           </nav>
         </header>
@@ -1041,20 +1054,36 @@
         <section class="games-status-section" id="games-in-progress" aria-labelledby="games-in-progress-title">
           <div class="games-status-head">
             <div><p class="eyebrow">Développement · 01</p><h2 id="games-in-progress-title">En cours</h2><p>Les projets actuellement en création, classés selon leur studio.</p></div>
-            <span class="games-status-count">0 jeu · 3 studios</span>
+            <span class="games-status-count">2 jeux · 2 studios</span>
           </div>
           <div class="studio-grid">
             <article class="studio-card">
               <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/redsant-productions-mark.webp" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio</p><h3>RedSant Production</h3></div></div>
               <div class="studio-empty"><span>Aucun jeu ajouté</span><p>Les jeux en cours et leurs images apparaîtront ici.</p></div>
             </article>
-            <article class="studio-card games-studio-card">
-              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/redsant-games-logo.webp" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio</p><h3>RedSant Games</h3></div></div>
-              <div class="studio-empty"><span>Aucun jeu ajouté</span><p>Les jeux en cours et leurs images apparaîtront ici.</p></div>
+            <article class="studio-card games-studio-card has-in-progress-game">
+              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/redsant-games-logo.webp" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio · 1 jeu en cours</p><h3>RedSant Games</h3></div></div>
+              <div class="game-grid" aria-label="Jeux en cours de RedSant Games">
+                <details class="game-card">
+                  <summary class="game-card-summary">
+                    <span class="game-cover-wrap"><img class="game-cover hexagone-cover" src="assets/hexagone-rp-logo.png" alt="Logo de Hexagone RP" loading="lazy" decoding="async"><span class="game-status">En cours</span></span>
+                    <span class="game-card-copy"><span class="game-card-kicker">Jeu de rôle · En développement</span><span class="game-card-title">Hexagone RP</span><span class="game-card-teaser">Un nouvel univers de jeu de rôle signé RedSant Games est en préparation.</span><span class="game-card-cta"><span>Voir le projet</span><span class="game-card-icon" aria-hidden="true">+</span></span></span>
+                  </summary>
+                  <div class="game-detail"><p>Hexagone RP est en cours de développement par RedSant Games. Le projet et ses prochaines informations seront présentés ici à mesure de son avancement.</p></div>
+                </details>
+              </div>
             </article>
-            <article class="studio-card shark-studio-card">
-              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/shark-studio-logo.svg" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio</p><h3>Shark Studios</h3></div></div>
-              <div class="studio-empty"><span>Aucun jeu ajouté</span><p>Les jeux en cours et leurs images apparaîtront ici.</p></div>
+            <article class="studio-card shark-studio-card has-in-progress-game">
+              <div class="studio-card-brand"><div class="studio-logo-frame"><img src="assets/shark-studio-logo.svg" alt="" loading="lazy" decoding="async"></div><div><p class="studio-kicker">Studio · 1 jeu en cours</p><h3>Shark Studios</h3></div></div>
+              <div class="game-grid" aria-label="Jeux en cours de Shark Studios">
+                <details class="game-card">
+                  <summary class="game-card-summary">
+                    <span class="game-cover-wrap"><img class="game-cover hexagone-cover" src="assets/hexagone-rp-logo.png" alt="Logo de Hexagone RP" loading="lazy" decoding="async"><span class="game-status">En cours</span></span>
+                    <span class="game-card-copy"><span class="game-card-kicker">Jeu de rôle · En développement</span><span class="game-card-title">Hexagone RP</span><span class="game-card-teaser">Un nouvel univers de jeu de rôle signé Shark Studios est en préparation.</span><span class="game-card-cta"><span>Voir le projet</span><span class="game-card-icon" aria-hidden="true">+</span></span></span>
+                  </summary>
+                  <div class="game-detail"><p>Hexagone RP est en cours de développement par Shark Studios. Le projet et ses prochaines informations seront présentés ici à mesure de son avancement.</p></div>
+                </details>
+              </div>
             </article>
           </div>
         </section>
@@ -1277,7 +1306,7 @@
         </section>
       </section>
 
-      <div class="topline"><span>REDSANT GROUP · STUDIO</span><span class="topline-right"><i class="topline-mark"></i>DES UNIVERS EN MOUVEMENT <span class="version-label">V1.3.6</span></span></div>
+      <div class="topline"><span>REDSANT GROUP · STUDIO</span><span class="topline-right"><i class="topline-mark"></i>DES UNIVERS EN MOUVEMENT <span class="version-label">V1.3.7</span></span></div>
 
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy" data-reveal>
@@ -1415,7 +1444,7 @@
       </section>
 
       <footer>
-        <span>© 2026 REDSANT GROUP · V1.3.6 · Tous droits réservés</span>
+        <span>© 2026 REDSANT GROUP · V1.3.7 · Tous droits réservés</span>
         <a href="#accueil">Retour en haut</a>
       </footer>
     </main>
