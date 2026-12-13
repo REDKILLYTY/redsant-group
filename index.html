@@ -7,6 +7,7 @@
     <meta name="description" content="REDSANT GROUP rassemble ses univers de création, de production et de jeux.">
     <title>REDSANT GROUP — Des univers en mouvement</title>
     <link rel="icon" type="image/png" href="assets/redsant-group-blanc.png">
+    <link rel="preload" as="image" href="assets/redsant-group-blanc.png" fetchpriority="high">
       <link rel="manifest" href="site.webmanifest">
     <style>
       :root {
@@ -715,6 +716,39 @@
         letter-spacing: .24em;
         animation-delay: .12s;
       }
+      /* REDSANT GROUP · écran de chargement animé */
+      .intro-screen {
+        isolation: isolate;
+        background: #000;
+        opacity: 1;
+        transition: opacity .32s ease;
+      }
+      .intro-screen.is-exiting { opacity: 0; }
+      .intro-screen::before {
+        z-index: 4;
+        background-image: linear-gradient(#d7c18d0b 1px, transparent 1px), linear-gradient(90deg, #d7c18d0b 1px, transparent 1px);
+        background-size: 52px 52px;
+        mask-image: radial-gradient(ellipse at center, #000 8%, transparent 76%);
+        opacity: .8;
+        pointer-events: none;
+      }
+      .intro-orbit {
+        width: min(76vw, 820px);
+        border-color: #d7c18d24;
+        box-shadow: 0 0 0 46px #d7c18d08, 0 0 0 92px #d7c18d05, inset 0 0 110px #d7c18d08;
+      }
+      .intro-orbit::before, .intro-orbit::after { border-color: #d7c18d20; }
+      .intro-orbit::before { border-right-color: transparent; animation: orbitTurn 16s linear infinite; }
+      .intro-orbit::after { border-left-color: transparent; animation: orbitTurn 22s linear infinite reverse; }
+      .intro-glow { background: #b99b5f12; }
+      .intro-content { z-index: 1; width: min(920px, 100%); }
+      .intro-kicker {
+        margin-bottom: 5px;
+        color: #d7c18d;
+        font-size: 11px;
+        letter-spacing: .24em;
+        animation-delay: .12s;
+      }
       .intro-logo-stage {
         position: relative;
         display: grid;
@@ -722,7 +756,8 @@
         max-height: 45vh;
         aspect-ratio: 1792 / 900;
         place-items: center;
-        isolation: isolate;
+        isolation: auto;
+        overflow: hidden;
       }
       .intro-logo-stage::before {
         position: absolute;
@@ -747,29 +782,56 @@
         filter: blur(7px);
         opacity: 0;
         transform: translateX(-120%);
-        animation: logoScan 1.4s 2.85s cubic-bezier(.2,.7,.2,1) both;
+        animation: logoScan 1.55s 6.35s cubic-bezier(.2,.7,.2,1) both;
         pointer-events: none;
       }
       .intro-logo {
-        position: relative;
+        position: absolute;
+        inset: 0;
         z-index: 1;
-        width: 100%;
-        max-height: 45vh;
+        display: block;
+        overflow: hidden;
+        width: auto;
+        height: auto;
         padding: 0;
         border: 0;
         border-radius: 0;
-        object-fit: contain;
+        background: transparent;
+        max-height: none;
+        object-fit: fill;
         mix-blend-mode: normal;
         box-shadow: none;
         opacity: 1;
         transform: none;
-        animation: none;
+        animation: logoBreath 4.2s 6.4s ease-in-out infinite;
         filter: none;
+        -webkit-mask-image: url("assets/redsant-group-blanc.png");
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-size: 100% 100%;
+        mask-image: url("assets/redsant-group-blanc.png");
+        mask-mode: luminance;
+        mask-repeat: no-repeat;
+        mask-size: 100% 100%;
       }
-      .logo-piece { opacity: 0; transform-box: fill-box; transform-origin: center; will-change: opacity, transform; }
-      .logo-piece--symbol { animation: symbolArrive .88s .3s cubic-bezier(.18,.76,.25,1) both; }
-      .logo-piece--name { animation: nameArrive .82s 1.14s cubic-bezier(.18,.76,.25,1) both; }
-      .logo-piece--group { animation: groupArrive .72s 1.94s cubic-bezier(.18,.76,.25,1) both; }
+      .logo-piece {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        mix-blend-mode: normal;
+        opacity: 0;
+        transform-box: border-box;
+        transform-origin: center;
+        will-change: opacity, transform, filter;
+      }
+      .logo-piece--symbol { clip-path: inset(0 0 37.5%); }
+      .logo-piece--name { clip-path: inset(60.5% 0 10.5%); }
+      .logo-piece--group { clip-path: inset(88.4% 0 0); }
+      .logo-piece--symbol { animation: symbolArrive 1.35s .35s cubic-bezier(.18,.76,.25,1) both; }
+      .logo-piece--name { animation: nameArrive 1.2s 2.05s cubic-bezier(.18,.76,.25,1) both; }
+      .logo-piece--group { animation: groupArrive 1.08s 3.5s cubic-bezier(.18,.76,.25,1) both; }
       .intro-motto {
         width: max-content;
         max-width: 88vw;
@@ -782,7 +844,7 @@
         white-space: nowrap;
         opacity: 0;
         clip-path: inset(0 100% 0 0);
-        animation: mottoReveal 1.55s steps(32, end) 2.68s forwards;
+        animation: mottoReveal 1.65s cubic-bezier(.2,.7,.2,1) 4.85s both;
       }
       .intro-logo-spark {
         position: absolute;
@@ -808,7 +870,7 @@
         font: 11px/1.5 var(--mono);
         letter-spacing: .2em;
         opacity: 0;
-        animation-delay: 4.48s;
+        animation-delay: 6.35s;
       }
       .intro-loader-dot {
         width: 6px;
@@ -836,7 +898,8 @@
       .intro-progress span {
         background: linear-gradient(90deg, #75ad9f, #d7c18d 52%, #f5e3b2);
         box-shadow: 0 0 13px #d7c18d77;
-        animation-duration: 18.3s;
+        animation: none;
+        transform: scaleX(0);
       }
       .intro-controls { opacity: 0; animation: intro-rise .5s 1.2s ease-out forwards; }
       .intro-duration { color: #87816e; }
@@ -887,21 +950,13 @@
       <div class="intro-orbit" aria-hidden="true"></div>
       <div class="intro-glow" aria-hidden="true"></div>
       <div class="intro-content">
-        <p class="intro-kicker">INITIALISATION · REDSANT GROUP</p>
+      <p class="intro-kicker">INITIALISATION · REDSANT GROUP</p>
         <div class="intro-logo-stage">
-          <svg class="intro-logo" role="img" aria-label="Logo REDSANT GROUP" viewBox="0 0 1774 887" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <mask id="loading-logo-cutout" mask-type="luminance" x="0" y="0" width="1774" height="887">
-                <image href="assets/redsant-group-blanc.png" width="1774" height="887"></image>
-              </mask>
-              <clipPath id="loading-logo-symbol" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="1774" height="550"></rect></clipPath>
-              <clipPath id="loading-logo-name" clipPathUnits="userSpaceOnUse"><rect x="0" y="540" width="1774" height="248"></rect></clipPath>
-              <clipPath id="loading-logo-group" clipPathUnits="userSpaceOnUse"><rect x="0" y="788" width="1774" height="99"></rect></clipPath>
-            </defs>
-            <g class="logo-piece logo-piece--symbol" clip-path="url(#loading-logo-symbol)"><image href="assets/redsant-group-blanc.png" width="1774" height="887" mask="url(#loading-logo-cutout)"></image></g>
-            <g class="logo-piece logo-piece--name" clip-path="url(#loading-logo-name)"><image href="assets/redsant-group-blanc.png" width="1774" height="887" mask="url(#loading-logo-cutout)"></image></g>
-            <g class="logo-piece logo-piece--group" clip-path="url(#loading-logo-group)"><image href="assets/redsant-group-blanc.png" width="1774" height="887" mask="url(#loading-logo-cutout)"></image></g>
-          </svg>
+          <div class="intro-logo" role="img" aria-label="Logo REDSANT GROUP">
+            <img class="logo-piece logo-piece--symbol" src="assets/redsant-group-blanc.png" alt="" aria-hidden="true" decoding="sync" fetchpriority="high">
+            <img class="logo-piece logo-piece--name" src="assets/redsant-group-blanc.png" alt="" aria-hidden="true" decoding="sync" fetchpriority="high">
+            <img class="logo-piece logo-piece--group" src="assets/redsant-group-blanc.png" alt="" aria-hidden="true" decoding="sync" fetchpriority="high">
+          </div>
           <span class="intro-logo-spark intro-logo-spark--one" aria-hidden="true"></span>
           <span class="intro-logo-spark intro-logo-spark--two" aria-hidden="true"></span>
           <span class="intro-logo-spark intro-logo-spark--three" aria-hidden="true"></span>
@@ -912,13 +967,12 @@
         <div class="intro-progress" aria-hidden="true"><span></span></div>
       </div>
       <div class="intro-controls">
-        <span class="intro-duration">CHARGEMENT · 00:18</span>
+        <span class="intro-duration">OUVERTURE · 00:18</span>
         <div class="intro-control-group">
           <button class="intro-control" id="intro-sound" type="button" aria-pressed="true">Couper le son</button>
           <button class="intro-control" id="intro-skip" type="button">Passer</button>
         </div>
       </div>
-      <div class="intro-progress" aria-hidden="true"><span></span></div>
       <audio id="intro-audio" src="assets/redsant-group-intro.mp3" preload="auto"></audio>
     </section>
     <aside class="sidebar" aria-label="Navigation principale">
@@ -962,7 +1016,7 @@
           <button class="page-tab" type="button" data-main-page="games" aria-pressed="false">Jeux</button>
         </div>
         <div class="desktop-client" id="desktop-client" hidden>
-          <span class="desktop-version" id="desktop-version">Application REDSANT GROUP · V1.3.4</span>
+          <span class="desktop-version" id="desktop-version">Application REDSANT GROUP · V1.3.5</span>
           <span class="desktop-update-status" id="desktop-update-status" role="status" aria-live="polite"></span>
           <button class="desktop-update-button" id="desktop-update-button" type="button">Vérifier les mises à jour</button>
           <button class="desktop-update-button" id="desktop-install-update" type="button" hidden>Redémarrer pour installer</button>
@@ -1168,7 +1222,7 @@
         </section>
       </section>
 
-      <div class="topline"><span>REDSANT GROUP · STUDIO</span><span class="topline-right"><i class="topline-mark"></i>DES UNIVERS EN MOUVEMENT <span class="version-label">V1.3.4</span></span></div>
+      <div class="topline"><span>REDSANT GROUP · STUDIO</span><span class="topline-right"><i class="topline-mark"></i>DES UNIVERS EN MOUVEMENT <span class="version-label">V1.3.5</span></span></div>
 
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy" data-reveal>
@@ -1306,7 +1360,7 @@
       </section>
 
       <footer>
-        <span>© 2026 REDSANT GROUP · V1.3.4 · Tous droits réservés</span>
+        <span>© 2026 REDSANT GROUP · V1.3.5 · Tous droits réservés</span>
         <a href="#accueil">Retour en haut</a>
       </footer>
     </main>
@@ -1425,19 +1479,24 @@
         if (introSidebar) introSidebar.inert = true;
         let introClosing = false;
         let introTimer = 0;
-        let introStatusTimer = 0;
-        let introStatusIndex = 0;
+        let introFrame = 0;
+        const introDurationMs = 18300;
+        const introStartedAt = performance.now();
         const introStatus = document.querySelector('#intro-status');
-        const introStatusMessages = ['Le logo se forme…', 'Les univers s’alignent…', 'Préparation de l’accueil…'];
+        const introProgress = document.querySelector('.intro-progress span');
+        const introDurationLabel = document.querySelector('.intro-duration');
+        const introStatusStages = [
+          { at: 0, message: 'Le logo se forme…' },
+          { at: 6500, message: 'Les univers s’alignent…' },
+          { at: 11200, message: 'Préparation de l’accueil…' }
+        ];
         const finishIntro = (skipped) => {
           if (introClosing) return;
           introClosing = true;
           window.clearTimeout(introTimer);
-          window.clearInterval(introStatusTimer);
-          if (skipped) {
-            introAudio.pause();
-            introAudio.currentTime = 0;
-          }
+          window.cancelAnimationFrame(introFrame);
+          introAudio.pause();
+          if (skipped) introAudio.currentTime = 0;
           document.body.classList.remove('intro-playing');
           introScreen.classList.add('is-exiting');
           window.setTimeout(() => {
@@ -1446,13 +1505,20 @@
             if (introSidebar) introSidebar.inert = false;
           }, 600);
         };
-        introTimer = window.setTimeout(() => finishIntro(false), 18300);
-        introStatusTimer = window.setInterval(() => {
-          if (introStatus) {
-            introStatusIndex = (introStatusIndex + 1) % introStatusMessages.length;
-            introStatus.textContent = introStatusMessages[introStatusIndex];
-          }
-        }, 3800);
+        const updateIntroProgress = (now) => {
+          if (introClosing) return;
+          const elapsed = Math.max(0, now - introStartedAt);
+          const progress = Math.min(1, elapsed / introDurationMs);
+          const secondsLeft = Math.max(0, 18 - Math.floor(elapsed / 1000));
+          const stage = introStatusStages.reduce((current, next) => elapsed >= next.at ? next : current, introStatusStages[0]);
+          if (introProgress) introProgress.style.transform = `scaleX(${progress})`;
+          if (introDurationLabel) introDurationLabel.textContent = `OUVERTURE · 00:${String(secondsLeft).padStart(2, '0')}`;
+          if (introStatus && introStatus.textContent !== stage.message) introStatus.textContent = stage.message;
+          if (progress >= 1) finishIntro(false);
+          else introFrame = window.requestAnimationFrame(updateIntroProgress);
+        };
+        introTimer = window.setTimeout(() => finishIntro(false), introDurationMs + 250);
+        introFrame = window.requestAnimationFrame(updateIntroProgress);
         const setIntroSoundState = (enabled) => {
           introSound.textContent = enabled ? 'Couper le son' : 'Activer le son';
           introSound.setAttribute('aria-pressed', String(enabled));
