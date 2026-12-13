@@ -1,4 +1,4 @@
-const CACHE_NAME = 'redsant-group-app-v1.3.7-rev1';
+const CACHE_NAME = 'redsant-group-app-v1.3.8-rev1';
 const APP_FILES = [
   './',
   './index.html',
@@ -40,6 +40,14 @@ const APP_FILES = [
   './assets/shark-snake-gameplay.jpg',
   './assets/pulse-maze-cover.jpg',
   './assets/pulse-maze-gameplay.jpg',
+  './assets/mondes-sheam-cover.jpg',
+  './assets/mondes-sheam-gameplay.jpg',
+  './assets/sharkgpt-cover.jpg',
+  './assets/sharkgpt-interface.jpg',
+  './assets/abyss-cover.jpg',
+  './assets/abyss-gameplay.jpg',
+  './assets/nebula-shift-cover.jpg',
+  './assets/nebula-shift-gameplay.jpg',
   './assets/sheam-logo.png',
   './assets/sharkgpt-logo.png'
 ];
