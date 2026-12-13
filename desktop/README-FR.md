@@ -17,4 +17,4 @@ Au lancement, l’application recherche une version plus récente sur les public
 
 ## Catalogue des jeux
 
-La rubrique « Jeux » contient les sections « En cours » et « Terminés », chacune séparée en RedSant Production, RedSant Games et Shark Studio. Les emplacements restent vides tant que les jeux et leurs images ne sont pas fournis.
+La rubrique « Jeux » contient les sections « En cours » et « Terminés », chacune séparée en RedSant Production, RedSant Games et Shark Studios. Les emplacements restent vides tant que les jeux et leurs images ne sont pas fournis.
