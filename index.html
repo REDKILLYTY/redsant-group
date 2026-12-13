@@ -97,6 +97,8 @@
       .universe-card { position: relative; display: flex; min-height: 290px; flex-direction: column; padding: 27px 30px 29px; overflow: hidden; border: 1px solid #2d454e; border-radius: 22px; background: radial-gradient(ellipse at 89% 12%, #1689a51f 0, transparent 42%), linear-gradient(145deg, #142126, #0a1114 72%); box-shadow: inset 0 1px 0 #ffffff08, 0 18px 48px #0002; transition: transform .22s, border-color .22s, box-shadow .22s; }
       .universe-card.games { background: radial-gradient(ellipse at 88% 12%, #18a48624 0, transparent 43%), linear-gradient(145deg, #13211f, #0a1114 72%); }
       .universe-card:hover { transform: translateY(-4px); border-color: #69b4c4; box-shadow: inset 0 1px 0 #ffffff12, 0 22px 52px #0005; }
+      .universe-card-toggle { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; text-align: left; }
+      .universe-card-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: -6px; }
       .universe-card::before { position: absolute; top: 0; left: 30px; width: 58px; height: 2px; border-radius: 99px; background: linear-gradient(90deg, var(--blue), transparent); content: ""; }
       .universe-card.games::before { background: linear-gradient(90deg, var(--mint), transparent); }
       .universe-card::after { position: absolute; right: -68px; bottom: -116px; width: 275px; height: 275px; border: 1px solid #ffffff12; border-radius: 50%; box-shadow: 0 0 0 34px #ffffff04, 0 0 0 68px #ffffff03; content: ""; pointer-events: none; }
@@ -105,8 +107,19 @@
       .universe-logo.games-mark { border-color: #739c96; background: transparent; filter: invert(1); mix-blend-mode: screen; box-shadow: none; }
       .universe-card h3 { position: relative; z-index: 1; margin: 22px 0 8px; font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 650; letter-spacing: -.05em; }
       .universe-card p { position: relative; z-index: 1; max-width: 430px; margin: 0; color: #929a9e; font-size: 15px; line-height: 1.7; }
+      .universe-extra { position: relative; z-index: 1; margin-top: 17px; padding-top: 15px; border-top: 1px solid #ffffff17; animation: detail-in .22s ease both; }
+      .universe-extra[hidden] { display: none; }
+      .universe-extra h4 { margin: 0 0 7px; color: #eaf3f5; font-size: 14px; font-weight: 650; }
+      .universe-extra p { max-width: 560px; }
+      .universe-detail-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 13px 0 0; padding: 0; list-style: none; }
+      .universe-detail-list li { padding: 6px 10px; border: 1px solid #344950; border-radius: 999px; color: #b6c4c7; font-size: 13px; }
       .tags { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 22px; }
       .tag { padding: 5px 9px; border: 1px solid #343a3d; border-radius: 999px; color: #aab3b7; font-size: 12px; }
+      .card-hint { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; margin-top: 17px; color: #93c9d4; font-size: 13px; font-weight: 600; }
+      .card-hint-icon { display: inline-grid; width: 22px; height: 22px; place-items: center; border: 1px solid #42737e; border-radius: 50%; font-size: 16px; line-height: 1; }
+      .universe-card.games .card-hint { color: #92cfbd; }
+      .universe-card.games .card-hint-icon { border-color: #467b6b; }
+      @keyframes detail-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
       .sites-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
       .site-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #2b3c43; border-radius: 20px; background: linear-gradient(145deg, #111a1e, #0b1013); transition: transform .22s, border-color .22s, box-shadow .22s; }
       .site-card:hover { transform: translateY(-4px); border-color: #5a7a86; box-shadow: 0 18px 42px #0006; }
@@ -210,6 +223,7 @@
         .sites-grid { grid-template-columns: 1fr; }
         .universe-grid, .sites-grid, .vision-grid { gap: 15px; }
         .universe-card { min-height: 250px; padding: 23px; }
+        .universe-card.is-expanded { min-height: 0; }
         .universe-card::before { left: 23px; }
         .card-top { min-height: 70px; }
         .universe-logo { width: 68px; height: 68px; border-radius: 15px; }
@@ -304,16 +318,30 @@
         </div>
         <div class="universe-grid" aria-labelledby="univers-title">
           <article class="universe-card" id="production" data-reveal>
+            <button class="universe-card-toggle" type="button" aria-expanded="false" aria-controls="production-details" aria-label="Afficher les informations supplémentaires sur REDSANT PRODUCTION"></button>
             <div class="card-top"><span>01 · Image &amp; récit</span><img class="universe-logo" src="assets/redsant-productions-mark.webp" alt="" loading="lazy" decoding="async"></div>
             <h3>REDSANT PRODUCTION</h3>
             <p>Des films, des séries et des projets audiovisuels imaginés pour raconter des histoires singulières.</p>
+            <div class="universe-extra" id="production-details" role="region" aria-labelledby="production-details-title" hidden>
+              <h4 id="production-details-title">Image, récit et création sonore</h4>
+              <p>REDSANT PRODUCTION rassemble les projets audiovisuels du groupe : films, séries et musique, avec une identité propre à chaque univers.</p>
+              <ul class="universe-detail-list"><li>Films &amp; séries</li><li>Musique</li><li>Création audiovisuelle</li></ul>
+            </div>
             <div class="tags"><span class="tag">Films</span><span class="tag">Séries</span><span class="tag">Musique</span></div>
+            <span class="card-hint" aria-hidden="true"><span class="card-hint-text">Cliquer pour en savoir plus</span><span class="card-hint-icon">+</span></span>
           </article>
           <article class="universe-card games" id="jeux" data-reveal>
+            <button class="universe-card-toggle" type="button" aria-expanded="false" aria-controls="games-details" aria-label="Afficher les informations supplémentaires sur REDSANT GAMES"></button>
             <div class="card-top"><span>02 · Création interactive</span><img class="universe-logo games-mark" src="assets/redsant-games-logo.webp" alt="" loading="lazy" decoding="async"></div>
             <h3>REDSANT GAMES</h3>
             <p>Des mondes à explorer, des idées à jouer et des expériences faites pour donner envie d’y revenir.</p>
+            <div class="universe-extra" id="games-details" role="region" aria-labelledby="games-details-title" hidden>
+              <h4 id="games-details-title">Des jeux et des univers interactifs</h4>
+              <p>REDSANT GAMES est consacré aux jeux et aux expériences interactives du groupe. Le catalogue et le lien direct seront ajoutés ici dès qu’ils seront disponibles.</p>
+              <ul class="universe-detail-list"><li>Jeux</li><li>Univers à explorer</li><li>Expériences interactives</li></ul>
+            </div>
             <div class="tags"><span class="tag">Jeux</span><span class="tag">Univers</span><span class="tag">Expériences</span></div>
+            <span class="card-hint" aria-hidden="true"><span class="card-hint-text">Cliquer pour en savoir plus</span><span class="card-hint-icon">+</span></span>
           </article>
         </div>
       </section>
@@ -443,6 +471,19 @@
         window.addEventListener('pointerleave', hidePointerEffects);
         window.addEventListener('blur', hidePointerEffects);
       }
+
+      document.querySelectorAll('.universe-card').forEach((card) => {
+        const toggle = card.querySelector('.universe-card-toggle');
+        const details = document.getElementById(toggle.getAttribute('aria-controls'));
+        const hint = card.querySelector('.card-hint-text');
+        toggle.addEventListener('click', () => {
+          const expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          details.hidden = expanded;
+          card.classList.toggle('is-expanded', !expanded);
+          hint.textContent = expanded ? 'Cliquer pour en savoir plus' : 'Cliquer pour réduire';
+        });
+      });
 
       const nav = document.querySelector('.nav-scroll');
       const navLinks = Array.from(nav.querySelectorAll('.nav-link'));
