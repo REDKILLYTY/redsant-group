@@ -1,4 +1,4 @@
-const CACHE_NAME = 'redsant-group-app-v1.1-rev5';
+const CACHE_NAME = 'redsant-group-app-v1.1-rev6';
 const APP_FILES = [
   './',
   './index.html',
@@ -62,3 +62,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
