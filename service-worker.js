@@ -1,4 +1,4 @@
-const CACHE_NAME = 'redsant-group-app-v1.3.3-rev1';
+const CACHE_NAME = 'redsant-group-app-v1.3.4-rev1';
 const APP_FILES = [
   './',
   './index.html',
@@ -17,6 +17,20 @@ const APP_FILES = [
   './assets/asphalt-fury-3d-gameplay.svg',
   './assets/asphalt-fury-iii-cover.svg',
   './assets/asphalt-fury-iii-gameplay.svg',
+  './assets/ironballs-world-at-war-cover.jpg',
+  './assets/ironballs-world-at-war-gameplay.jpg',
+  './assets/ma-vie-cover.jpg',
+  './assets/ma-vie-gameplay.jpg',
+  './assets/ragdoll-forge-cover.jpg',
+  './assets/ragdoll-forge-gameplay.jpg',
+  './assets/ravage-cover.jpg',
+  './assets/ravage-gameplay.jpg',
+  './assets/terra-medievale-cover.jpg',
+  './assets/terra-medievale-gameplay.jpg',
+  './assets/voxelia-cover.jpg',
+  './assets/voxelia-gameplay.jpg',
+  './assets/warfront-cover.jpg',
+  './assets/warfront-gameplay.jpg',
   './assets/sheam-logo.png',
   './assets/sharkgpt-logo.png'
 ];
@@ -70,3 +84,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
